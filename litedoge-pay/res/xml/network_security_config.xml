@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LiteDoge nodes are run by hand, often on a LAN or on the same machine as the wallet, and a
+  stock litedoged speaks plain HTTP. Cleartext therefore has to stay possible, but only where it
+  is defensible: Rpc refuses http:// for anything that is not loopback, a private range or a
+  .local name, so a public endpoint must present a valid TLS certificate.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

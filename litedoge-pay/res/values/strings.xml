@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiteDoge Pay</string>
+    <string name="subtitle">MERCHANT CHECKOUT · LDOGE</string>
+    <string name="badge_node">NODE</string>
+    <string name="node_status">NODE STATUS</string>
+    <string name="not_connected">Not connected</string>
+    <string name="not_connected_detail">Pair with the litedoged that holds your merchant wallet.</string>
+    <string name="connect_node">CONNECT YOUR NODE</string>
+    <string name="connect_explainer">LiteDoge Pay talks only to your node. No cloud, no account, no private key.</string>
+    <string name="host_hint">http://192.168.1.20</string>
+    <string name="port_hint">17015</string>
+    <string name="user_hint">rpcuser</string>
+    <string name="pass_hint">rpcpassword</string>
+    <string name="transport_note">Plain HTTP is only accepted on loopback, a private LAN address or a .local name. Use https:// for anything public.</string>
+    <string name="save_and_test">Save &amp; test</string>
+    <string name="testing">Testing…</string>
+    <string name="ready">READY</string>
+    <string name="ready_detail">Node ready. The wallet can stay locked; LiteDoge Pay never holds a key.</string>
+    <string name="new_sale">New sale</string>
+    <string name="new_sale_title">NEW SALE</string>
+    <string name="amount_label">AMOUNT · LDOGE</string>
+    <string name="amount_hint">0.00000000</string>
+    <string name="note_hint">Note (optional)</string>
+    <string name="create_invoice">Create invoice</string>
+    <string name="creating_invoice">Creating invoice…</string>
+    <string name="scan_to_pay">SCAN TO PAY</string>
+    <string name="invoice_qr_hint">The QR includes the amount. The customer scans it in LiteDoge Wallet → Send.</string>
+    <string name="waiting_payment">Waiting for payment…</string>
+    <string name="copy_address">Copy address</string>
+    <string name="share_receipt">Share receipt</string>
+    <string name="new_invoice">New invoice</string>
+    <string name="back">Back</string>
+    <string name="pos_badge">POS</string>
+    <string name="invoice_qr">Invoice payment QR</string>
+    <string name="footer_pair">The node wallet can stay encrypted and locked. Creating addresses and reading payments do not require unlocking.</string>
+    <string name="footer_sale">No sending path. The merchant node keeps the keys; this checkout only reads.</string>
+</resources>

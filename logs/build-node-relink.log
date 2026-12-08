@@ -1,0 +1,191 @@
+/bin/sh ../share/genbuild.sh obj/build.h
+g++ -c -O2  -pthread -Wall -Wextra -Wno-ignored-qualifiers -Wformat -Wformat-security -Wno-unused-parameter -g -DBOOST_SPIRIT_THREADSAFE -I/workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src -I/workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src/obj -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/x86_64-linux-gnu -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/x86_64-linux-gnu -DENABLE_WALLET -I/workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src/leveldb/include -I/workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src/leveldb/helpers -DHAVE_BUILD_INFO -fno-stack-protector -fstack-protector-all -Wstack-protector -D_FORTIFY_SOURCE=2  -MMD -MF obj/net.d -o obj/net.o net.cpp
+In file included from chainparams.h:9,
+                 from net.cpp:6:
+bignum.h: In member function ‘bool CBigNum::isPrime(int) const’:
+bignum.h:545:34: warning: ‘int BN_is_prime_ex(const BIGNUM*, int, BN_CTX*, BN_GENCB*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  545 |         int ret = BN_is_prime_ex (bn, checks, pctx, NULL);
+      |                   ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from bignum.h:13:
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/bn.h:373:5: note: declared here
+  373 | int BN_is_prime_ex(const BIGNUM *p, int nchecks, BN_CTX *ctx, BN_GENCB *cb);
+      |     ^~~~~~~~~~~~~~
+In file included from net.h:26,
+                 from net.cpp:8:
+hash.h: In member function ‘void CHashWriter::Init()’:
+hash.h:35:20: warning: ‘int SHA256_Init(SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   35 |         SHA256_Init(&ctx);
+      |         ~~~~~~~~~~~^~~~~~
+In file included from hash.h:11:
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:73:27: note: declared here
+   73 | OSSL_DEPRECATEDIN_3_0 int SHA256_Init(SHA256_CTX *c);
+      |                           ^~~~~~~~~~~
+hash.h: In member function ‘CHashWriter& CHashWriter::write(const char*, size_t)’:
+hash.h:43:22: warning: ‘int SHA256_Update(SHA256_CTX*, const void*, size_t)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   43 |         SHA256_Update(&ctx, pch, size);
+      |         ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:74:27: note: declared here
+   74 | OSSL_DEPRECATEDIN_3_0 int SHA256_Update(SHA256_CTX *c,
+      |                           ^~~~~~~~~~~~~
+hash.h: In member function ‘uint256 CHashWriter::GetHash()’:
+hash.h:50:21: warning: ‘int SHA256_Final(unsigned char*, SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   50 |         SHA256_Final((unsigned char*)&hash1, &ctx);
+      |         ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:76:27: note: declared here
+   76 | OSSL_DEPRECATEDIN_3_0 int SHA256_Final(unsigned char *md, SHA256_CTX *c);
+      |                           ^~~~~~~~~~~~
+hash.h: In function ‘uint256 Hash(T1, T1, T2, T2)’:
+hash.h:72:16: warning: ‘int SHA256_Init(SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   72 |     SHA256_Init(&ctx);
+      |     ~~~~~~~~~~~^~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:73:27: note: declared here
+   73 | OSSL_DEPRECATEDIN_3_0 int SHA256_Init(SHA256_CTX *c);
+      |                           ^~~~~~~~~~~
+hash.h:75:17: warning: ‘int SHA256_Final(unsigned char*, SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   75 |     SHA256_Final((unsigned char*)&hash1, &ctx);
+      |     ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:76:27: note: declared here
+   76 | OSSL_DEPRECATEDIN_3_0 int SHA256_Final(unsigned char *md, SHA256_CTX *c);
+      |                           ^~~~~~~~~~~~
+hash.h: In function ‘uint256 Hash(T1, T1, T2, T2, T3, T3)’:
+hash.h:89:16: warning: ‘int SHA256_Init(SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   89 |     SHA256_Init(&ctx);
+      |     ~~~~~~~~~~~^~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:73:27: note: declared here
+   73 | OSSL_DEPRECATEDIN_3_0 int SHA256_Init(SHA256_CTX *c);
+      |                           ^~~~~~~~~~~
+hash.h:93:17: warning: ‘int SHA256_Final(unsigned char*, SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   93 |     SHA256_Final((unsigned char*)&hash1, &ctx);
+      |     ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:76:27: note: declared here
+   76 | OSSL_DEPRECATEDIN_3_0 int SHA256_Final(unsigned char *md, SHA256_CTX *c);
+      |                           ^~~~~~~~~~~~
+hash.h: In function ‘uint160 Hash160(T1, T1)’:
+hash.h:114:14: warning: ‘unsigned char* RIPEMD160(const unsigned char*, size_t, unsigned char*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  114 |     RIPEMD160((unsigned char*)&hash1, sizeof(hash1), (unsigned char*)&hash2);
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from hash.h:12:
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/ripemd.h:49:38: note: declared here
+   49 | OSSL_DEPRECATEDIN_3_0 unsigned char *RIPEMD160(const unsigned char *d, size_t n,
+      |                                      ^~~~~~~~~
+In file included from script.h:19,
+                 from core.h:11,
+                 from main.h:8,
+                 from net.cpp:9:
+keystore.h: In member function ‘virtual bool CBasicKeyStore::GetKey(const CKeyID&, CKey&) const’:
+keystore.h:83:30: warning: implicitly-declared ‘constexpr CKey& CKey::operator=(const CKey&)’ is deprecated [-Wdeprecated-copy]
+   83 |                 keyOut = mi->second;
+      |                              ^~~~~~
+In file included from keystore.h:8:
+key.h:203:5: note: because ‘CKey’ has user-provided ‘CKey::CKey(const CKey&)’
+  203 |     CKey(const CKey &secret) : fValid(secret.fValid), fCompressed(secret.fCompressed) {
+      |     ^~~~
+core.h: In constructor ‘CTxIn::CTxIn(COutPoint, CScript, unsigned int)’:
+core.h:83:21: warning: implicitly-declared ‘CScript& CScript::operator=(const CScript&)’ is deprecated [-Wdeprecated-copy]
+   83 |         scriptSig = scriptSigIn;
+      |                     ^~~~~~~~~~~
+script.h:489:5: note: because ‘CScript’ has user-provided ‘CScript::CScript(const CScript&)’
+  489 |     CScript(const CScript& b) : std::vector<unsigned char>(b.begin(), b.end()) { }
+      |     ^~~~~~~
+core.h: In constructor ‘CTxIn::CTxIn(uint256, unsigned int, CScript, unsigned int)’:
+core.h:90:21: warning: implicitly-declared ‘CScript& CScript::operator=(const CScript&)’ is deprecated [-Wdeprecated-copy]
+   90 |         scriptSig = scriptSigIn;
+      |                     ^~~~~~~~~~~
+script.h:489:5: note: because ‘CScript’ has user-provided ‘CScript::CScript(const CScript&)’
+  489 |     CScript(const CScript& b) : std::vector<unsigned char>(b.begin(), b.end()) { }
+      |     ^~~~~~~
+core.h: In constructor ‘CTxOut::CTxOut(int64_t, CScript)’:
+core.h:154:24: warning: implicitly-declared ‘CScript& CScript::operator=(const CScript&)’ is deprecated [-Wdeprecated-copy]
+  154 |         scriptPubKey = scriptPubKeyIn;
+      |                        ^~~~~~~~~~~~~~
+script.h:489:5: note: because ‘CScript’ has user-provided ‘CScript::CScript(const CScript&)’
+  489 |     CScript(const CScript& b) : std::vector<unsigned char>(b.begin(), b.end()) { }
+      |     ^~~~~~~
+hash.h: In instantiation of ‘uint160 Hash160(T1, T1) [with T1 = __gnu_cxx::__normal_iterator<const unsigned char*, std::vector<unsigned char> >]’:
+hash.h:120:19:   required from here
+hash.h:114:14: warning: ‘unsigned char* RIPEMD160(const unsigned char*, size_t, unsigned char*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  114 |     RIPEMD160((unsigned char*)&hash1, sizeof(hash1), (unsigned char*)&hash2);
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/ripemd.h:49:38: note: declared here
+   49 | OSSL_DEPRECATEDIN_3_0 unsigned char *RIPEMD160(const unsigned char *d, size_t n,
+      |                                      ^~~~~~~~~
+hash.h:114:14: warning: ‘unsigned char* RIPEMD160(const unsigned char*, size_t, unsigned char*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  114 |     RIPEMD160((unsigned char*)&hash1, sizeof(hash1), (unsigned char*)&hash2);
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/ripemd.h:49:38: note: declared here
+   49 | OSSL_DEPRECATEDIN_3_0 unsigned char *RIPEMD160(const unsigned char *d, size_t n,
+      |                                      ^~~~~~~~~
+hash.h: In instantiation of ‘uint160 Hash160(T1, T1) [with T1 = const unsigned char*]’:
+key.h:134:30:   required from here
+hash.h:114:14: warning: ‘unsigned char* RIPEMD160(const unsigned char*, size_t, unsigned char*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  114 |     RIPEMD160((unsigned char*)&hash1, sizeof(hash1), (unsigned char*)&hash2);
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/ripemd.h:49:38: note: declared here
+   49 | OSSL_DEPRECATEDIN_3_0 unsigned char *RIPEMD160(const unsigned char *d, size_t n,
+      |                                      ^~~~~~~~~
+hash.h:114:14: warning: ‘unsigned char* RIPEMD160(const unsigned char*, size_t, unsigned char*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  114 |     RIPEMD160((unsigned char*)&hash1, sizeof(hash1), (unsigned char*)&hash2);
+      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/ripemd.h:49:38: note: declared here
+   49 | OSSL_DEPRECATEDIN_3_0 unsigned char *RIPEMD160(const unsigned char *d, size_t n,
+      |                                      ^~~~~~~~~
+hash.h: In instantiation of ‘uint256 Hash(T1, T1, T2, T2) [with T1 = char*; T2 = char*]’:
+main.h:725:43:   required from here
+hash.h:72:16: warning: ‘int SHA256_Init(SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   72 |     SHA256_Init(&ctx);
+      |     ~~~~~~~~~~~^~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:73:27: note: declared here
+   73 | OSSL_DEPRECATEDIN_3_0 int SHA256_Init(SHA256_CTX *c);
+      |                           ^~~~~~~~~~~
+hash.h:72:16: warning: ‘int SHA256_Init(SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   72 |     SHA256_Init(&ctx);
+      |     ~~~~~~~~~~~^~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:73:27: note: declared here
+   73 | OSSL_DEPRECATEDIN_3_0 int SHA256_Init(SHA256_CTX *c);
+      |                           ^~~~~~~~~~~
+hash.h:73:18: warning: ‘int SHA256_Update(SHA256_CTX*, const void*, size_t)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   73 |     SHA256_Update(&ctx, (p1begin == p1end ? pblank : (unsigned char*)&p1begin[0]), (p1end - p1begin) * sizeof(p1begin[0]));
+      |     ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:74:27: note: declared here
+   74 | OSSL_DEPRECATEDIN_3_0 int SHA256_Update(SHA256_CTX *c,
+      |                           ^~~~~~~~~~~~~
+hash.h:73:18: warning: ‘int SHA256_Update(SHA256_CTX*, const void*, size_t)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   73 |     SHA256_Update(&ctx, (p1begin == p1end ? pblank : (unsigned char*)&p1begin[0]), (p1end - p1begin) * sizeof(p1begin[0]));
+      |     ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:74:27: note: declared here
+   74 | OSSL_DEPRECATEDIN_3_0 int SHA256_Update(SHA256_CTX *c,
+      |                           ^~~~~~~~~~~~~
+hash.h:74:18: warning: ‘int SHA256_Update(SHA256_CTX*, const void*, size_t)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   74 |     SHA256_Update(&ctx, (p2begin == p2end ? pblank : (unsigned char*)&p2begin[0]), (p2end - p2begin) * sizeof(p2begin[0]));
+      |     ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:74:27: note: declared here
+   74 | OSSL_DEPRECATEDIN_3_0 int SHA256_Update(SHA256_CTX *c,
+      |                           ^~~~~~~~~~~~~
+hash.h:74:18: warning: ‘int SHA256_Update(SHA256_CTX*, const void*, size_t)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   74 |     SHA256_Update(&ctx, (p2begin == p2end ? pblank : (unsigned char*)&p2begin[0]), (p2end - p2begin) * sizeof(p2begin[0]));
+      |     ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:74:27: note: declared here
+   74 | OSSL_DEPRECATEDIN_3_0 int SHA256_Update(SHA256_CTX *c,
+      |                           ^~~~~~~~~~~~~
+hash.h:75:17: warning: ‘int SHA256_Final(unsigned char*, SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   75 |     SHA256_Final((unsigned char*)&hash1, &ctx);
+      |     ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:76:27: note: declared here
+   76 | OSSL_DEPRECATEDIN_3_0 int SHA256_Final(unsigned char *md, SHA256_CTX *c);
+      |                           ^~~~~~~~~~~~
+hash.h:75:17: warning: ‘int SHA256_Final(unsigned char*, SHA256_CTX*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   75 |     SHA256_Final((unsigned char*)&hash1, &ctx);
+      |     ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/openssl/sha.h:76:27: note: declared here
+   76 | OSSL_DEPRECATEDIN_3_0 int SHA256_Final(unsigned char *md, SHA256_CTX *c);
+      |                           ^~~~~~~~~~~~
+net.cpp: At global scope:
+net.cpp:1098:20: warning: ‘strTestNetDNSSeed’ defined but not used [-Wunused-variable]
+ 1098 | static const char *strTestNetDNSSeed[][2] = {
+      |                    ^~~~~~~~~~~~~~~~~
+net.cpp:1079:20: warning: ‘strMainNetDNSSeed’ defined but not used [-Wunused-variable]
+ 1079 | static const char *strMainNetDNSSeed[][2] = {
+      |                    ^~~~~~~~~~~~~~~~~
+g++ -O2  -pthread -Wall -Wextra -Wno-ignored-qualifiers -Wformat -Wformat-security -Wno-unused-parameter -g -DBOOST_SPIRIT_THREADSAFE -I/workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src -I/workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src/obj -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/x86_64-linux-gnu -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include -I/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/include/x86_64-linux-gnu -DENABLE_WALLET -I/workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src/leveldb/include -I/workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src/leveldb/helpers -DHAVE_BUILD_INFO -fno-stack-protector -fstack-protector-all -Wstack-protector -D_FORTIFY_SOURCE=2  -o litedoged obj/alert.o obj/version.o obj/checkpoints.o obj/netbase.o obj/addrman.o obj/crypter.o obj/key.o obj/init.o obj/bitcoind.o obj/keystore.o obj/core.o obj/main.o obj/net.o obj/protocol.o obj/rpcclient.o obj/rpcprotocol.o obj/rpcserver.o obj/rpcmisc.o obj/rpcnet.o obj/rpcblockchain.o obj/rpcrawtransaction.o obj/timedata.o obj/script.o obj/sync.o obj/txmempool.o obj/util.o obj/hash.o obj/noui.o obj/kernel.o obj/pbkdf2.o obj/scrypt.o obj/scrypt-arm.o obj/scrypt-x86.o obj/scrypt-x86_64.o obj/chainparams.o obj/db.o obj/miner.o obj/rpcdump.o obj/rpcmining.o obj/rpcwallet.o obj/wallet.o obj/walletdb.o obj/txdb-leveldb.o -Wl,-z,relro -Wl,-z,now  -L/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/lib/x86_64-linux-gnu -L/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/lib/x86_64-linux-gnu -L/workspace/homes/5b8864cc9aabb39bce9b4960/deps/usr/lib/x86_64-linux-gnu -Wl,-Bdynamic -l boost_system -l boost_filesystem -l boost_program_options -l boost_chrono -l boost_thread -l db_cxx -l ssl -l crypto -Wl,-Bdynamic -l z -l dl -l pthread /workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src/leveldb/libleveldb.a /workspace/chats/5b8864cc9aabb39bce9b4960/litedoge-tag/src/leveldb/libmemenv.a
+/usr/bin/ld: warning: obj/scrypt-x86_64.o: missing .note.GNU-stack section implies executable stack
+/usr/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker

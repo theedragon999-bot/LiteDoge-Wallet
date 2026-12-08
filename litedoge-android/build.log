@@ -1,0 +1,43 @@
+[1/9] compiling resources
+[2/9] linking resources (apk)
+[3/9] compiling java
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+[4/9] dexing
+[5/9] aligning
+[6/9] signing apk
+      signed with the upload key (upload)
+[7/9] linking resources (proto) for the bundle
+[8/9] building the app bundle
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: dex/classes.dex
+		File: res/mipmap-xhdpi-v4/ic_launcher.png
+		File: res/drawable/field_bg.xml
+		File: res/drawable/hero_card_bg.xml
+		File: res/drawable/qr_frame.xml
+		File: res/drawable/btn_gold.xml
+		File: res/drawable/glow_ring.xml
+		File: res/drawable/btn_ghost.xml
+		File: res/drawable/pill_bg.xml
+		File: res/drawable/card_bg.xml
+		File: res/drawable/bg_gradient.xml
+		File: res/drawable/divider.xml
+		File: res/xml/network_security_config.xml
+		File: res/layout-v22/activity_main.xml
+		File: res/mipmap-xxhdpi-v4/ic_launcher.png
+		File: res/layout/activity_main.xml
+		File: res/mipmap-xxxhdpi-v4/ic_launcher.png
+		File: res/mipmap-hdpi-v4/ic_launcher.png
+		File: res/mipmap-mdpi-v4/ic_launcher.png
+[9/9] verifying
+Signer #1 certificate DN: CN=LiteDoge Wallet, OU=Android, O=LiteDoge, L=Internet, C=US
+Signer #1 certificate SHA-256 digest: b09bf59f88b965877eda82b7d3660ec51aff5bdaaa7baac67e3db6ac098a834b
+Signer #1 certificate SHA-1 digest: 1a2ffc252a523bd05e460c91b64288ac1c743661
+Signer #1 certificate MD5 digest: 797419d8aba4a8d1a7b8f1dfd1e352f7
+-rw------- 1 fb5b8864cc9aabb39bce9b4960 freebuff 392K Dec  6 06:04 LiteDoge-3.6.0.1.aab
+
+Built LiteDoge-3.6.0.1.apk
+-rw-r--r-- 1 fb5b8864cc9aabb39bce9b4960 freebuff 402K Dec  6 06:04 LiteDoge-3.6.0.1.apk

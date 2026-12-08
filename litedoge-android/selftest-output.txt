@@ -1,0 +1,62 @@
+== RIPEMD-160 ==
+ok   ripemd160("")
+ok   ripemd160("abc")
+ok   ripemd160("message digest")
+ok   ripemd160(1e6 x 'a')
+== Base58 ==
+ok   base58(0x00)
+ok   base58 decode 1
+ok   base58 decode 1111111111111111111114oLvT2
+== key ==
+PRIV=0c28fca386c7a227600b2fe50b7cae11ec86d3bf1fbe471be89827e19d72aa1d
+PUBKEY=02d0de0aaeaefad02b8bdc8a01a1b8b11c696bd3d66a2c5f10780d95b7df42645c
+ADDR=dZDmszWMmPQKGTv6afW167UkFzppzhZBSf
+ADDR_UNCOMPRESSED=dUawKTwPmXs9WUiSXKbDJMhbbJToGngi7K
+WIF=SJZTkfmTBTwVgzDwVLQgfbNhUWCyPiUovAowMoN5gXiYf9xX7aGy
+WIF_UNCOMPRESSED=6jVenEmWVeph2ox3Npu3C1YCSGE8nvodTYgBWBWFCg8bpAT4114
+ok   wif round trip address
+ok   wif round trip compressed
+ok   address uses the 0x5A prefix (d…)
+ok   uncompressed round trip
+== ecdsa ==
+ok   signature verifies
+ok   signature rejects wrong hash
+ok   signature is deterministic
+== money ==
+ok   parse 0.1
+ok   parse 123.45678901
+ok   format 10000000
+ok   format 12345678901
+ok   amount overflow rejected
+ok   nine decimals rejected
+ok   non-number rejected
+== rpc host policy ==
+ok   loopback accepted
+ok   10/8 accepted
+ok   172.16/12 accepted
+ok   192.168/16 accepted
+ok   link-local accepted
+ok   single-label accepted
+ok   private ipv6 accepted
+ok   loopback ipv6 accepted
+ok   10.evil.com rejected
+ok   192.168.evil.com rejected
+ok   172.16.evil.com rejected
+ok   127.evil.com rejected
+ok   fd.example.com rejected
+ok   ip prefix lookalike rejected
+ok   bad octet rejected
+== transaction ==
+PREVSCRIPT=76a914d9351dcbad5b8f3b8bfa2f2cdc85c28118ca932688ac
+SIGHASH=06c6dbd3d2079162e50ef7c16d05e322bd662ca4cc26d7f0a858de9cbdefba14
+TXHEX=0100000000f15365011111111111111111111111111111111111111111111111111111111111111111000000006a47304402206dab512870288f0d1cc92bde157e622b965d169ec61344973287341674fa4f78022036752e3b75c24e2f011f532d5e2bf0933bbe3b6ec88cb07a5bf417fea2a717bd012102d0de0aaeaefad02b8bdc8a01a1b8b11c696bd3d66a2c5f10780d95b7df42645cffffffff0200e1f505000000001976a914751e76e8199196d454941c45d1b3a323f1433bd688ac005a6202000000001976a914d9351dcbad5b8f3b8bfa2f2cdc85c28118ca932688ac00000000
+TXID=25585aa72c45085382920bbc17e06aec0866bb6385bef9701c9f57d089674b7e
+ok   tx starts with version 1
+ok   tx carries nTime
+ok   tx has 1 input and 2 outputs
+ok   recipient address is valid
+ok   foreign address rejected
+ok   checksum typo rejected
+ok   sighash is index dependent
+
+SELFTEST OK

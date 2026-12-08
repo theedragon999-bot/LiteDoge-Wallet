@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_title">Spades</string>
+    <string name="sp_tagline">Partners · spades trump · first to four hands</string>
+    <string name="sp_won">Match won</string>
+    <string name="sp_lost">Match lost</string>
+    <string name="sp_draw">Match drawn</string>
+    <string name="sp_play_again">Play again</string>
+    <string name="sp_leave">Leave</string>
+    <string name="sp_rules">Spades are trump and can\'t be led until broken. Make your team\'s bid: ten a trick plus one per overtrick. A nil bid is worth ±100.</string>
+</resources>

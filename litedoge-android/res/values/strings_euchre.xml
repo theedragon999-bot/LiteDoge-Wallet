@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eu_title">Euchre</string>
+    <string name="eu_sub">Partnerships, bowers and a race to ten</string>
+    <string name="eu_help">Follow suit if you can. The jack of trump is the right bower and beats everything; the other jack of the same colour is the left bower and is also trump. Take three tricks to score, five to sweep, and four points if you went alone and swept.</string>
+</resources>

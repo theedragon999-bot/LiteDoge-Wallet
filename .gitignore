@@ -1,0 +1,26 @@
+# Signing material and machine-local configuration
+litedoge-android/release/upload.keystore
+litedoge-android/release/upload-key.properties
+litedoge-pay/debug.keystore
+litedoge-android/local.properties
+**/*.jks
+**/*.p12
+
+# Large model and build output
+litedoge-android/assets/models/*.gguf
+litedoge-android/build/
+litedoge-android/build-test-all/
+**/src/obj/
+**/src/*.o
+**/src/*.a
+**/src/*.so
+**/src/*.P
+
+# Large release artefacts (kept in the GitHub release instead)
+/litedoge-android/LiteDoge-3.14.0.0.apk
+/litedoge-android/LiteDoge-3.14.0.0.aab
+/LiteDogePay-Handoff.zip
+**/*.idsig
+
+# Screenshot containing a testnet private key
+litedoge-android/screenshots/native-backup.png

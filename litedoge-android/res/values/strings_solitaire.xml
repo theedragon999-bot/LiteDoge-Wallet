@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sol_title">Klondike</string>
+    <string name="sol_sub">Draw one · clear all four suits</string>
+    <string name="sol_new">New deal</string>
+    <string name="sol_undo">Undo</string>
+    <string name="sol_leave">Leave</string>
+    <string name="sol_won">Dealt out</string>
+    <string name="sol_won_body">All four suits home in %1$d seconds.\n%2$d moves · %3$d points</string>
+    <string name="sol_tournament_deal">Tournament deal · clear all four suits</string>
+    <string name="sol_practice_hint">Draw one · tap a card, then tap where it goes</string>
+</resources>

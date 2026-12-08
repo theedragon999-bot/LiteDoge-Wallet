@@ -1,0 +1,57 @@
+diff -ruN '--exclude=obj' '--exclude=leveldb' '--exclude=.git' a/src/chainparamsseeds.h b/src/chainparamsseeds.h
+--- a/src/chainparamsseeds.h	2022-06-19 07:11:48.000000000 +0000
++++ b/src/chainparamsseeds.h	2026-12-06 03:19:25.294105672 +0000
+@@ -6,6 +6,13 @@
+ // Each line contains a 16-byte IPv6 address and a port.
+ // IPv4 as well as onion addresses are wrapped inside a IPv6 address accordingly.
+ static SeedSpec6 pnSeed6_main[] = {
++    // Hardcoded fallback peers. The DNS seeds in chainparams.cpp are unreliable (several
++    // resolve to parked-domain anycast addresses), so keep fixed endpoints as well.
++    // Provided by the operator; liveness was not verified from the build host.
++    {{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x25,0x3c,0xe2,0x1f}, 17014}, // 37.60.226.31
++    {{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x04,0x01,0xe4,0xa5}, 17014}, // 4.1.228.165
++    {{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x58,0x44,0xfd,0x37}, 50996}, // 88.68.253.55
++    {{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x2f,0xd7,0xbb,0x1a}, 17014}, // 47.215.187.26
+     //{{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x68,0x83,0xf8,0xbf}, 17014},
+     //{{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x6b,0xaa,0x9d,0xd8}, 17014},
+     //{{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x6b,0xaa,0xaa,0x38}, 17014},
+diff -ruN '--exclude=obj' '--exclude=leveldb' '--exclude=.git' a/src/key.cpp b/src/key.cpp
+--- a/src/key.cpp	2022-06-19 07:11:48.000000000 +0000
++++ b/src/key.cpp	2026-12-06 03:22:39.717224688 +0000
+@@ -112,7 +112,9 @@
+     if (!BN_bin2bn(msg, msglen, e)) { ret=-1; goto err; }
+     if (8*msglen > n) BN_rshift(e, e, 8-(n & 7));
+     zero = BN_CTX_get(ctx);
+-    if (!BN_zero(zero)) { ret=-1; goto err; }
++    // OpenSSL 3.0 made BN_zero return void (it was int in 1.0.x), so there is no
++    // error code to test. OpenSSL 1.0's BN_zero never failed in practice.
++    BN_zero(zero);
+     if (!BN_mod_sub(e, zero, e, order, ctx)) { ret=-1; goto err; }
+     rr = BN_CTX_get(ctx);
+     ECDSA_SIG_get0(ecsig, (const BIGNUM **)&s, 0);
+Binary files a/src/litedoged and b/src/litedoged differ
+diff -ruN '--exclude=obj' '--exclude=leveldb' '--exclude=.git' a/src/miner.cpp b/src/miner.cpp
+--- a/src/miner.cpp	2022-06-19 07:11:48.000000000 +0000
++++ b/src/miner.cpp	2026-12-06 03:19:18.661143846 +0000
+@@ -545,7 +545,6 @@
+             nLastCoinStakeSearchInterval = 0;
+             fTryToSync = true;
+             MilliSleep(1000);
+-                return;
+         }
+ 
+         if (fTryToSync)
+@@ -564,7 +563,12 @@
+         int64_t nFees;
+         unique_ptr<CBlock> pblock(CreateNewBlock(reservekey, true, &nFees));
+         if (!pblock.get())
+-            return;
++        {
++            // No block could be assembled (e.g. wallet locked); retry instead of
++            // terminating the staking thread for the rest of the process lifetime.
++            MilliSleep(nMinerSleep);
++            continue;
++        }
+         
+         // Trying to sign a block
+         if (pblock->SignBlock(*pwallet, nFees))

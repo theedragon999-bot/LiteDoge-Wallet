@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bj_name">Blackjack</string>
+    <string name="bj_sub">Six decks · dealer stands on 17</string>
+    <string name="bj_match_title">Match complete</string>
+    <string name="bj_again">New match</string>
+    <string name="bj_leave">Leave</string>
+    <string name="bj_back">Back to tournaments</string>
+</resources>

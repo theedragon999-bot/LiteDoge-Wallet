@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="he_title">Hearts</string>
+    <string name="he_sub">Four players · lowest score wins</string>
+    <string name="he_practice">Practice table · no stake</string>
+    <string name="he_tournament">Tournament table · four hands</string>
+    <string name="he_pass_left">Pass 3 cards left</string>
+    <string name="he_pass_right">Pass 3 cards right</string>
+    <string name="he_pass_across">Pass 3 cards across</string>
+    <string name="he_your_turn">Your turn</string>
+    <string name="he_broken">Hearts broken</string>
+    <string name="he_next_hand">Next hand</string>
+</resources>

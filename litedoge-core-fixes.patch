@@ -1,0 +1,330 @@
+diff --git a/src/chainparamsseeds.h b/src/chainparamsseeds.h
+index 5e105f9..b0343b1 100644
+--- a/src/chainparamsseeds.h
++++ b/src/chainparamsseeds.h
+@@ -6,6 +6,13 @@
+ // Each line contains a 16-byte IPv6 address and a port.
+ // IPv4 as well as onion addresses are wrapped inside a IPv6 address accordingly.
+ static SeedSpec6 pnSeed6_main[] = {
++    // Hardcoded fallback peers. The DNS seeds in chainparams.cpp are unreliable (several
++    // resolve to parked-domain anycast addresses), so keep fixed endpoints as well.
++    // Provided by the operator; liveness was not verified from the build host.
++    {{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x25,0x3c,0xe2,0x1f}, 17014}, // 37.60.226.31
++    {{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x04,0x01,0xe4,0xa5}, 17014}, // 4.1.228.165
++    {{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x58,0x44,0xfd,0x37}, 50996}, // 88.68.253.55
++    {{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x2f,0xd7,0xbb,0x1a}, 17014}, // 47.215.187.26
+     //{{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x68,0x83,0xf8,0xbf}, 17014},
+     //{{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x6b,0xaa,0x9d,0xd8}, 17014},
+     //{{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0xff,0x6b,0xaa,0xaa,0x38}, 17014},
+diff --git a/src/db.cpp b/src/db.cpp
+index 49d98fc..7fb7b2f 100644
+--- a/src/db.cpp
++++ b/src/db.cpp
+@@ -1,6 +1,6 @@
+-// Copyright (c) 2009-8888 Satoshi Nakamoto
+-// Copyright (c) 2009-8888 The Bitcoin developers
+-// Copyright (c) 2015-8888 The Litedoge developers
++// Copyright (c) 2009-2026 Satoshi Nakamoto
++// Copyright (c) 2009-2026 The Bitcoin developers
++// Copyright (c) 2015-2026 The Litedoge developers
+ // Distributed under the MIT/X11 software license, see the accompanying
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+diff --git a/src/main.cpp b/src/main.cpp
+index f3fb3da..9595d91 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -925,17 +925,20 @@ bool CBlock::ReadFromDisk(const CBlockIndex* pindex, bool fReadTransactions)
+     return true;
+ }
+ 
+-uint256 static GetOrphanRoot(const CBlock* pblock)
++uint256 static GetOrphanRoot(const uint256& hash)
+ {
+-    map<uint256, COrphanBlock*>::iterator it = mapOrphanBlocks.find;
++    map<uint256, COrphanBlock*>::iterator it = mapOrphanBlocks.find(hash);
+     if (it == mapOrphanBlocks.end())
+         return hash;
+-    {
++
+     // Work back to the first block in the orphan chain
+-    while (mapOrphanBlocks.count(pblockOrphan->hashPrevBlock))
+-        pblockOrphan = mapOrphanBlocks[pblockOrphan->hashPrevBlock];
+-    return pblockOrphan->hashPrevBlock;
+-{
++    do {
++        map<uint256, COrphanBlock*>::iterator it2 = mapOrphanBlocks.find(it->second->hashPrev);
++        if (it2 == mapOrphanBlocks.end())
++            return it->first;
++        it = it2;
++    } while(true);
++}
+ 
+ // ppcoin: find block wanted by given orphan block
+ uint256 WantedByOrphan(const COrphanBlock* pblockOrphan)
+@@ -2120,7 +2123,6 @@ bool CBlock::CheckBlock(bool fCheckPOW, bool fCheckMerkleRoot, bool fCheckSig) c
+     // NovaCoin: check proof-of-stake block signature
+     if (fCheckSig && !CheckBlockSignature())
+         return DoS(100, error("CheckBlock() : bad proof-of-stake block signature"));
+- }
+ 
+     // Check transactions
+     BOOST_FOREACH(const CTransaction& tx, vtx)
+@@ -2398,15 +2400,24 @@ bool ProcessBlock(CNode* pfrom, CBlock* pblock)
+             else
+                 setStakeSeenOrphan.insert(pblock->GetProofOfStake());
+         }
+-        CBlock* pblock2 = new CBlock(*pblock);
++        PruneOrphanBlocks();
++        COrphanBlock* pblock2 = new COrphanBlock();
++        {
++            CDataStream ss(SER_DISK, CLIENT_VERSION);
++            ss << *pblock;
++            pblock2->vchBlock = std::vector<unsigned char>(ss.begin(), ss.end());
++        }
++        pblock2->hashBlock = hash;
++        pblock2->hashPrev = pblock->hashPrevBlock;
++        pblock2->stake = pblock->GetProofOfStake();
+         mapOrphanBlocks.insert(make_pair(hash, pblock2));
+-        mapOrphanBlocksByPrev.insert(make_pair(pblock2->hashPrevBlock, pblock2));
++        mapOrphanBlocksByPrev.insert(make_pair(pblock2->hashPrev, pblock2));
+         // Ask this guy to fill in what we're missing
+-        PushGetBlocks(pindexBest, GetOrphanRoot(CBlock));
++        PushGetBlocks(pfrom, pindexBest, GetOrphanRoot(hash));
+         // ppcoin: getblocks may not obtain the ancestor block rejected
+         // earlier by duplicate-stake check so we ask for it again directly
+         if (!IsInitialBlockDownload())
+-            pfrom->AskFor(CInv(MSG_BLOCK, WantedByOrphan(CBlock)));
++            pfrom->AskFor(CInv(MSG_BLOCK, WantedByOrphan(pblock2)));
+         }
+         return true;
+     }
+@@ -3651,7 +3662,27 @@ bool static ProcessMessage(CNode* pfrom, string strCommand, CDataStream& vRecv,
+         if (bPingFinished) {
+             pfrom->nPingNonceSent = 0;
+         }
+-   
++    }
++
++
++    else if (strCommand == "alert")
++    {
++        CAlert alert;
++        vRecv >> alert;
++
++        uint256 alertHash = alert.GetHash();
++        if (pfrom->setKnown.count(alertHash) == 0)
++        {
++            if (alert.ProcessAlert())
++            {
++                // Relay
++                pfrom->setKnown.insert(alertHash);
++                {
++                    LOCK(cs_vNodes);
++                    BOOST_FOREACH(CNode* pnode, vNodes)
++                        alert.RelayTo(pnode);
++                }
++            }
+             else {
+                 // Small DoS penalty so peers that send us lots of
+                 // duplicate/expired/invalid-signature/whatever alerts
+diff --git a/src/miner.cpp b/src/miner.cpp
+index afbc87e..86e59c6 100644
+--- a/src/miner.cpp
++++ b/src/miner.cpp
+@@ -1,5 +1,5 @@
+-// Copyright (c) 2009-8888 The Bitcoin developers
+-// Copyright (c) 2015-8888 The LiteDogecoin developers
++// Copyright (c) 2009-2026 The Bitcoin developers
++// Copyright (c) 2015-2026 The LiteDogecoin developers
+ // Distributed under the MIT/X11 software license, see the accompanying
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+@@ -545,7 +545,6 @@ void ThreadStakeMiner(CWallet *pwallet)
+             nLastCoinStakeSearchInterval = 0;
+             fTryToSync = true;
+             MilliSleep(1000);
+-                return;
+         }
+ 
+         if (fTryToSync)
+@@ -564,7 +563,13 @@ void ThreadStakeMiner(CWallet *pwallet)
+         int64_t nFees;
+         unique_ptr<CBlock> pblock(CreateNewBlock(reservekey, true, &nFees));
+         if (!pblock.get())
+-            return;
++        {
++            // No usable coinstake input at this moment (coins still maturing, no output past
++            // the 8h minimum stake age, or the tip moved). This used to return and kill the
++            // staking thread for the rest of the process lifetime.
++            MilliSleep(nMinerSleep);
++            continue;
++        }
+         
+         // Trying to sign a block
+         if (pblock->SignBlock(*pwallet, nFees))
+@@ -581,156 +586,15 @@ void ThreadStakeMiner(CWallet *pwallet)
+ 
+ void static BitcoinMiner(CWallet *pwallet)
+ {
+-    SetThreadPriority(THREAD_PRIORITY_LOWEST);
+-    
+-    // Make this thread recognisable as the mining thread
++    // Proof-of-work ended at block LAST_POW_BLOCK (8000); every block since is a coinstake.
++    // The body that used to live here declared "unsigned int nNonceFound" and compared it
++    // against the target without ever hashing a nonce - the scrypt scan loop was lost in an
++    // earlier edit, so it could only read uninitialised memory and never mined anything.
++    // Reviving PoW needs a consensus change (LAST_POW_BLOCK), so keep this thread inert and
++    // leave block production to ThreadStakeMiner.
++    (void)pwallet;
+     RenameThread("LiteDoge Miner");
+-    printf("BitcoinMiner started\n");
+-   
+-   
+-
+-    // Each thread has its own key and counter
+-    CReserveKey reservekey(pwallet);
+-    unsigned int nExtraNonce = 0;
+-
+-    while (true)
+-    {
+-        while (pwallet->IsLocked())
+-        {
+-            nLastCoinStakeSearchInterval = 0;
+-            MilliSleep(1000);
+-        }
+-        
+-        while (vNodes.empty() || IsInitialBlockDownload())
+-        {
+-            nLastCoinStakeSearchInterval = 0;
+-            fTryToSync = true;
+-            MilliSleep(1000);
+-        }
+-
+-        if (fTryToSync)
+-        {
+-            fTryToSync = false;
+-            if (vNodes.size() < 3 || pindexBest->GetBlockTime() < GetTime() - 10 * 60)
+-            {
+-                MilliSleep(60000);
+-                continue;
+-            }
+-        }
+-        
+-        //
+-        // Create new block
+-        //
+-        unsigned int nTransactionsUpdatedLast = mempool.GetTransactionsUpdated();
+-        CBlockIndex* pindexPrev = pindexBest;
+-
+-       int64_t nFees;
+-       unique_ptr<CBlock> pblock(CreateNewBlock(reservekey, true, &nFees));
+-        if (!pblock.get())
+-            return;
+-        
+-        IncrementExtraNonce(pblock.get(), pindexPrev, nExtraNonce);
+-
+-        printf("Running LitedogeMiner with %" PRIszu " transactions in block (%u bytes)\n", pblock->vtx.size(),
+-               ::GetSerializeSize(*pblock, SER_NETWORK, PROTOCOL_VERSION));
+-
+-        //
+-        // Pre-build hash buffers
+-        //
+-        char pmidstatebuf[32+16]; char* pmidstate = alignup<16>(pmidstatebuf);
+-        char pdatabuf[128+16];    char* pdata     = alignup<16>(pdatabuf);
+-        char phash1buf[64+16];    char* phash1    = alignup<16>(phash1buf);
+-
+-        FormatHashBuffers(pblock.get(), pmidstate, pdata, phash1);
+-
+-        unsigned int& nBlockTime = *(unsigned int*)(pdata + 64 + 4);
+-        unsigned int& nBlockNonce = *(unsigned int*)(pdata + 64 + 12);
+-
+-
+-        //
+-        // Search
+-        //
+-        int64_t nStart = GetTime();
+-        uint256 hashTarget = CBigNum().SetCompact(pblock->nBits).getuint256();
+-        uint256 hashbuf[2];
+-        uint256& hash = *alignup<16>(hashbuf);
+-        for(;;)
+-        {
+-            unsigned int nHashesDone = 0;
+-            unsigned int nNonceFound;
+-
+-                        // Check if something found
+-            if (nNonceFound != (unsigned int) -1)
+-            {
+-                for (unsigned int i = 0; i < sizeof(hash)/4; i++)
+-                    ((unsigned int*)&hash)[i] = ByteReverse(((unsigned int*)&hash)[i]);
+-
+-                if (hash <= hashTarget)
+-                {
+-                    // Trying to sign a block
+-                    pblock->nNonce = ByteReverse(nNonceFound);
+-                    {
+-                    SetThreadPriority(THREAD_PRIORITY_NORMAL);
+-                    CheckWork(pblock.get(), *pwallet, reservekey);
+-                    SetThreadPriority(THREAD_PRIORITY_LOWEST);
+-                   MilliSleep(500);
+-        }
+-        else
+-            MilliSleep(nMinerSleep);
+-    }
+-}
+-
+-            // Meter hashes/sec
+-            static int64_t nHashCounter;
+-            if (nHPSTimerStart == 0)
+-            {
+-                nHPSTimerStart = GetTimeMillis();
+-                nHashCounter = 0;
+-            }
+-            else
+-                nHashCounter += nHashesDone;
+-            if (GetTimeMillis() - nHPSTimerStart > 4000)
+-            {
+-                static CCriticalSection cs;
+-                {
+-                    LOCK(cs);
+-                    if (GetTimeMillis() - nHPSTimerStart > 4000)
+-                    {
+-                        dHashesPerSec = 1000.0 * nHashCounter / (GetTimeMillis() - nHPSTimerStart);
+-                        nHPSTimerStart = GetTimeMillis();
+-                        nHashCounter = 0;
+-                        static int64_t nLogTime;
+-                        if (GetTime() - nLogTime > 30 * 60)
+-                        {
+-                            nLogTime = GetTime();
+-                            printf("hashmeter %6.0f khash/s\n", dHashesPerSec/1000.0);
+-                        }
+-                    }
+-                }
+-            }
+-
+-            // Check for stop or if block needs to be rebuilt
+-            boost::this_thread::interruption_point();
+-            if (vNodes.empty())
+-                break;
+-            if (nBlockNonce >= 0xffff0000)
+-                break;
+-            if (mempool.GetTransactionsUpdated() != nTransactionsUpdatedLast && GetTime() - nStart > 60)
+-                break;
+-            if (pindexPrev != pindexBest)
+-                break;
+-
+-            // Update nTime every few seconds
+-            pblock->UpdateTime(pindexPrev);
+-            nBlockTime = ByteReverse(pblock->nTime);
+-            
+-        }
+-    } }
+-    catch (boost::thread_interrupted)
+-    {
+-        printf("LitedogeMiner terminated\n");
+-        throw;
+-    }
++    LogPrintf("BitcoinMiner: proof-of-work ended at block %d, nothing to mine\n", LAST_POW_BLOCK);
+ }
+ 
+ void GenerateBitcoins(bool fGenerate, CWallet* pwallet)

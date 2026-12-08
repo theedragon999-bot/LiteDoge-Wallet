@@ -1,0 +1,7 @@
+build/
+assets/models/*.gguf
+release/upload.keystore
+release/upload-key.properties
+release/*.apks
+*.apks
+build-*/

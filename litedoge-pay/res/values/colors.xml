@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#07060A</color>
+    <color name="bg_warm">#160F05</color>
+    <color name="card">#14100B</color>
+    <color name="card_top">#1D1710</color>
+    <color name="card_stroke">#3A2E18</color>
+    <color name="field">#0D0A06</color>
+    <color name="gold">#F7C948</color>
+    <color name="gold_light">#FFE79A</color>
+    <color name="gold_dark">#C08A17</color>
+    <color name="ember">#FF7A2F</color>
+    <color name="text">#FFF7E6</color>
+    <color name="muted">#A99C84</color>
+    <color name="danger">#FF6B5E</color>
+    <color name="ok">#5FD68A</color>
+    <color name="on_gold">#1A1200</color>
+    <color name="divider">#26F7C948</color>
+</resources>
