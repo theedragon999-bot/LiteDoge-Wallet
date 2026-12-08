@@ -146,6 +146,25 @@ model (bundled in the APK), build trees, nested `.git` history, and
 
 See `ARCHIVE.md` for the full manifest and hashes.
 
+## Title and description
+
+**User:**
+
+> give this a interesting and catching title and description don't forget to mention it is a
+> bitcoin and Dogecoin native wallet also with portfolio watching
+
+The repository was renamed from `LiteDoge-Android` to `LiteDoge-Wallet`. The README heading and
+GitHub description now lead with:
+
+- **Title:** LiteDoge Wallet — Bitcoin, Dogecoin & LDOGE in Your Pocket
+- **Description:** A native Android wallet for Bitcoin, Dogecoin and LiteDoge (LDOGE):
+  non-custodial keys, on-device signing, portfolio watching, watch-only addresses, node RPC and
+  an offline code assistant. Signed APK + full source archive.
+
+The release title was updated to **LiteDoge Wallet v3.14.0.0 — Bitcoin, Dogecoin & LDOGE**, and
+topics were added for Bitcoin, Dogecoin, LiteDoge, Android wallet, non-custodial and portfolio
+tracking.
+
 ## Verification summary
 
 - 19 self-test suites: passed.
