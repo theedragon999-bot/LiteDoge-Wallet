@@ -26,7 +26,7 @@ The checked-in payload is about **108 MB**. No included file is over 50 MB.
 
 ## Release assets
 
-Release: <https://github.com/theedragon999-bot/LiteDoge-Android/releases/tag/android-v3.14.0.0>
+Release: <https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/android-v3.14.0.0>
 
 | Asset | Bytes | SHA-256 |
 |---|---:|---|

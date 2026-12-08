@@ -116,7 +116,7 @@ that account.
 The user confirmed that `theedragon999-bot` is their own account and that they are not
 `vashshawn`. A new public repository was created under that account:
 
-- Repository: `theedragon999-bot/LiteDoge-Android`
+- Repository: `theedragon999-bot/LiteDoge-Wallet`
 - Release: `android-v3.14.0.0`
 - Title: **LiteDoge for Android v3.14.0.0**
 

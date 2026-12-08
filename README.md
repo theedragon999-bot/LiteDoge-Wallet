@@ -1,8 +1,13 @@
-# LiteDoge for Android — source and session archive
+# LiteDoge Wallet — Bitcoin, Dogecoin & LDOGE in Your Pocket
 
-This repository collects the work from the LiteDoge Android wallet session: the native Java
-wallet, the LiteDoge Pay starter, the terminal app, the reference LiteDoge core trees,
-screenshots, patches, build logs, and a curated record of the session that produced them.
+A native Android wallet for **Bitcoin**, **Dogecoin** and **LiteDoge (LDOGE)**. Keys are
+non-custodial and stay on the phone, transactions are signed on-device, and the wallet includes
+**portfolio watching** and watch-only address tracking. It also speaks to your own `litedoged`
+node over RPC and ships an offline code assistant.
+
+This repository collects the full source, the LiteDoge Pay starter, the terminal app, the
+reference LiteDoge core trees, screenshots, patches, build logs, and a curated record of the
+session that produced them.
 
 The wallet is built against the original LiteDoge (LDOGE) chain — the 2015 scrypt PoW/PoS
 chain in [`ldoge/LDOGE`](https://github.com/ldoge/LDOGE), not the later Solana token.
@@ -10,13 +15,13 @@ chain in [`ldoge/LDOGE`](https://github.com/ldoge/LDOGE), not the later Solana t
 ## Signed builds
 
 All three artifacts are attached to the
-[`android-v3.14.0.0` release](https://github.com/theedragon999-bot/LiteDoge-Android/releases/tag/android-v3.14.0.0).
+[`android-v3.14.0.0` release](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/android-v3.14.0.0).
 
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|
-| [`LiteDoge-3.14.0.0.apk`](https://github.com/theedragon999-bot/LiteDoge-Android/releases/download/android-v3.14.0.0/LiteDoge-3.14.0.0.apk) | 877,218,655 | `c4b9aaefbe10ae04afea9750cdfb240f1e880a10fcd08e0827fac0d126a8bdfa` |
-| [`LiteDoge-3.14.0.0.aab`](https://github.com/theedragon999-bot/LiteDoge-Android/releases/download/android-v3.14.0.0/LiteDoge-3.14.0.0.aab) | 859,973,796 | `aa11b966ff31f647017b5e0129b6c40e54045856395d6af92d91f5b71eace860` |
-| [`LiteDogePay-Handoff.zip`](https://github.com/theedragon999-bot/LiteDoge-Android/releases/download/android-v3.14.0.0/LiteDogePay-Handoff.zip) | 957,482,611 | `578c3e29ca2802309a6db03a0cb290dd624799bbc3dabb57e1f97bc5798de2b4` |
+| [`LiteDoge-3.14.0.0.apk`](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/download/android-v3.14.0.0/LiteDoge-3.14.0.0.apk) | 877,218,655 | `c4b9aaefbe10ae04afea9750cdfb240f1e880a10fcd08e0827fac0d126a8bdfa` |
+| [`LiteDoge-3.14.0.0.aab`](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/download/android-v3.14.0.0/LiteDoge-3.14.0.0.aab) | 859,973,796 | `aa11b966ff31f647017b5e0129b6c40e54045856395d6af92d91f5b71eace860` |
+| [`LiteDogePay-Handoff.zip`](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/download/android-v3.14.0.0/LiteDogePay-Handoff.zip) | 957,482,611 | `578c3e29ca2802309a6db03a0cb290dd624799bbc3dabb57e1f97bc5798de2b4` |
 
 They are release assets rather than Git objects because the APK is about 837 MiB, the AAB
 about 820 MiB, and the handoff ZIP about 913 MiB — all above GitHub's 100 MB per-file
