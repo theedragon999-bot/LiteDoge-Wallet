@@ -10,6 +10,7 @@ litedoge-android/local.properties
 litedoge-android/assets/models/*.gguf
 litedoge-android/build/
 litedoge-android/build-test-all/
+litedoge-terminal/build/
 **/src/obj/
 **/src/*.o
 **/src/*.a

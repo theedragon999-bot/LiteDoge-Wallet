@@ -72,6 +72,7 @@ code, not key material, and are included.
 |---|---|
 | `litedoge-android/build/` (about 4.1 GB) | Intermediates, unsigned/aligned APKs, copied model |
 | `litedoge-android/build-test-all/` | Compiled self-test classes |
+| `litedoge-terminal/build/` | Compiled terminal classes and intermediate APK |
 | `litedoge-tag/src/obj/` (about 246 MB) | Object files |
 | `litedoge-tag/src/litedoged` (about 91 MB) | Built daemon binary; the Linux x86-64 build is included separately |
 | `ldoge-src/.git/` | Nested repository history |

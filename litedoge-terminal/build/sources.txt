@@ -1,5 +1,0 @@
-java/info/litedoge/terminal/TarExtractor.java
-java/info/litedoge/terminal/TerminalView.java
-java/info/litedoge/terminal/ShellSession.java
-java/info/litedoge/terminal/TerminalActivity.java
-build/gen/info/litedoge/terminal/R.java
