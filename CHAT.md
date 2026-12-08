@@ -165,6 +165,19 @@ The release title was updated to **LiteDoge Wallet v3.14.0.0 — Bitcoin, Dogeco
 topics were added for Bitcoin, Dogecoin, LiteDoge, Android wallet, non-custodial and portfolio
 tracking.
 
+## README screenshot strip
+
+**User:**
+
+> Add a screenshot strip near the top of the README showing the wallet, the BTC/DOGE screen and
+> portfolio watching, using the existing screenshots.
+
+Added a three-image strip under the introduction using:
+
+- `litedoge-android/screenshots/home.png` — the wallet home screen
+- `litedoge-android/screenshots/native-chains-final.png` — the native BTC/DOGE screen
+- `litedoge-android/screenshots/multicoin-portfolio-live.png` — watch-only portfolio watching
+
 ## Verification summary
 
 - 19 self-test suites: passed.

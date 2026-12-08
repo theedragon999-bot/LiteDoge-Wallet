@@ -5,6 +5,13 @@ non-custodial and stay on the phone, transactions are signed on-device, and the 
 **portfolio watching** and watch-only address tracking. It also speaks to your own `litedoged`
 node over RPC and ships an offline code assistant.
 
+<p align="center">
+  <a href="litedoge-android/screenshots/home.png"><img src="litedoge-android/screenshots/home.png" width="240" alt="LiteDoge wallet home screen"></a>
+  <a href="litedoge-android/screenshots/native-chains-final.png"><img src="litedoge-android/screenshots/native-chains-final.png" width="240" alt="Native Bitcoin and Dogecoin wallet screen"></a>
+  <a href="litedoge-android/screenshots/multicoin-portfolio-live.png"><img src="litedoge-android/screenshots/multicoin-portfolio-live.png" width="240" alt="Watch-only multicoin portfolio screen"></a>
+</p>
+<p align="center"><sub><b>Wallet</b> · <b>Native BTC &amp; DOGE</b> · <b>Portfolio watching</b></sub></p>
+
 This repository collects the full source, the LiteDoge Pay starter, the terminal app, the
 reference LiteDoge core trees, screenshots, patches, build logs, and a curated record of the
 session that produced them.
