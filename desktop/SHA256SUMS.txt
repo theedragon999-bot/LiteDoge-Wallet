@@ -1,0 +1,2 @@
+5d5fb2bf26d5257e39f7aab43b2b64a6a3b99d4e58ec652608c8537546ee7ee5  LiteDoge-Windows-x64.zip
+e875316b7febcd4462080dcf9e44dea5a9fb91643477c2b79d4845a0b32dd7b2  LiteDoge-Linux-x86_64.tar.gz

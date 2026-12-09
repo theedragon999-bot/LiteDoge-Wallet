@@ -1,0 +1,200 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "LiteDoge Desktop Wallet API",
+    "version": "1.0.0",
+    "description": "Local REST API for the LiteDoge desktop wallet. The server listens on 127.0.0.1 only. Keep it private. Methods that spend or unlock the wallet need the wallet passphrase."
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:8080/api/v1", "description": "Local wallet" }
+  ],
+  "tags": [
+    { "name": "Status", "description": "Node and wallet state" },
+    { "name": "Wallet", "description": "Wallet actions" },
+    { "name": "Staking", "description": "Minting controls" },
+    { "name": "Node", "description": "Local node control" }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Status"],
+        "summary": "API health and local paths",
+        "responses": {
+          "200": { "description": "API is running", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } }
+        }
+      }
+    },
+    "/status": {
+      "get": {
+        "tags": ["Status"],
+        "summary": "Node, network and wallet status",
+        "responses": {
+          "200": { "description": "Current status", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "502": { "$ref": "#/components/responses/NodeError" }
+        }
+      }
+    },
+    "/balance": {
+      "get": {
+        "tags": ["Status"],
+        "summary": "Wallet balance",
+        "responses": {
+          "200": { "description": "Wallet information", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "502": { "$ref": "#/components/responses/NodeError" }
+        }
+      }
+    },
+    "/transactions": {
+      "get": {
+        "tags": ["Status"],
+        "summary": "Last 100 wallet transactions",
+        "responses": {
+          "200": { "description": "Transaction list", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "502": { "$ref": "#/components/responses/NodeError" }
+        }
+      }
+    },
+    "/address": {
+      "post": {
+        "tags": ["Wallet"],
+        "summary": "Create a legacy receiving address",
+        "responses": {
+          "200": { "description": "New address", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "502": { "$ref": "#/components/responses/NodeError" }
+        }
+      }
+    },
+    "/wallet/ensure": {
+      "post": {
+        "tags": ["Wallet"],
+        "summary": "Load or create the default wallet",
+        "responses": {
+          "200": { "description": "Wallet is ready", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "500": { "$ref": "#/components/responses/ApiError" }
+        }
+      }
+    },
+    "/send": {
+      "post": {
+        "tags": ["Wallet"],
+        "summary": "Send LDOGE",
+        "description": "If the wallet is encrypted and locked, include the passphrase. The API unlocks for 120 seconds, sends, then locks again.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["address", "amount"],
+                "properties": {
+                  "address": { "type": "string", "description": "Destination LiteDoge address" },
+                  "amount": { "type": "number", "minimum": 0.00000001, "description": "Amount in LDOGE" },
+                  "passphrase": { "type": "string", "description": "Optional wallet passphrase" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Transaction ID", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "400": { "$ref": "#/components/responses/ApiError" },
+          "502": { "$ref": "#/components/responses/NodeError" }
+        }
+      }
+    },
+    "/staking": {
+      "get": {
+        "tags": ["Staking"],
+        "summary": "Minting outputs and chances",
+        "responses": {
+          "200": { "description": "Minting list", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "502": { "$ref": "#/components/responses/NodeError" }
+        }
+      }
+    },
+    "/staking/unlock": {
+      "post": {
+        "tags": ["Staking"],
+        "summary": "Unlock the wallet for staking only",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["passphrase"],
+                "properties": {
+                  "passphrase": { "type": "string" },
+                  "days": { "type": "integer", "minimum": 1, "maximum": 365, "default": 7 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Wallet unlocked for minting", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "400": { "$ref": "#/components/responses/ApiError" },
+          "502": { "$ref": "#/components/responses/NodeError" }
+        }
+      }
+    },
+    "/staking/lock": {
+      "post": {
+        "tags": ["Staking"],
+        "summary": "Lock the wallet",
+        "responses": {
+          "200": { "description": "Wallet locked", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "502": { "$ref": "#/components/responses/NodeError" }
+        }
+      }
+    },
+    "/backup": {
+      "post": {
+        "tags": ["Wallet"],
+        "summary": "Back up the wallet into the data folder",
+        "responses": {
+          "200": { "description": "Backup path", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "500": { "$ref": "#/components/responses/ApiError" }
+        }
+      }
+    },
+    "/node/start": {
+      "post": {
+        "tags": ["Node"],
+        "summary": "Start the packaged node if it is not running",
+        "responses": {
+          "200": { "description": "Start requested", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "500": { "$ref": "#/components/responses/ApiError" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Envelope": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "result": { "nullable": true, "description": "Node result for the request" },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "ApiError": {
+        "description": "The request was rejected",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } }
+      },
+      "NodeError": {
+        "description": "The local node is not reachable or returned an error",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } }
+      }
+    }
+  }
+}

@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiteDoge Wallet — Such wallet. Very secure.</title>
+<link rel="icon" href="/assets/shibe-hero.jpg">
+<style>
+:root {
+  --cream: #fff7e8;
+  --paper: #fffdf7;
+  --paper2: #fff4d8;
+  --ink: #3a281b;
+  --brown: #7a4e2d;
+  --brown2: #a86b3c;
+  --line: #ecd8b7;
+  --gold: #f4b942;
+  --gold2: #ffd978;
+  --gold3: #fff0bf;
+  --green: #3d8b6d;
+  --green2: #e3f5ea;
+  --red: #c45b45;
+  --red2: #fbeae5;
+  --blue: #4e7f94;
+  --shadow: 0 18px 45px rgba(107, 68, 32, .10);
+  --shadow2: 0 8px 20px rgba(107, 68, 32, .07);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(244, 185, 66, .20), transparent 28rem),
+    radial-gradient(circle at 90% 2%, rgba(232, 137, 107, .14), transparent 24rem),
+    var(--cream);
+  font: 15px/1.55 "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+body::before {
+  content: "🐾  🐾  🐾";
+  position: fixed;
+  inset: auto auto 18px 18px;
+  color: rgba(122, 78, 45, .10);
+  font-size: 20px;
+  letter-spacing: 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--brown); }
+.page { max-width: 1180px; margin: 0 auto; padding: 22px 22px 44px; position: relative; z-index: 1; }
+.site-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
+.brand-img {
+  width: 54px; height: 54px; border-radius: 18px; object-fit: cover;
+  border: 2px solid #fff; box-shadow: 0 6px 16px rgba(122, 78, 45, .18);
+  background: var(--gold3);
+}
+.wordmark { font: 800 25px/1 "Trebuchet MS", "Comic Sans MS", sans-serif; letter-spacing: -.5px; }
+.wordmark span { color: var(--brown2); }
+.tagline { font-size: 11px; color: var(--brown2); letter-spacing: .7px; text-transform: uppercase; font-weight: 800; margin-top: 4px; }
+.head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.status {
+  display: flex; align-items: center; gap: 8px; padding: 9px 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 253, 247, .8);
+  color: var(--brown); font-size: 13px; font-weight: 800; box-shadow: var(--shadow2);
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #c9ab84; }
+.dot.ok { background: var(--green); box-shadow: 0 0 0 4px rgba(61, 139, 109, .12); }
+.dot.bad { background: var(--red); box-shadow: 0 0 0 4px rgba(196, 91, 69, .12); }
+.dot.wait { background: var(--gold); animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: .4; } }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--paper); color: var(--brown); font-weight: 900; box-shadow: var(--shadow2);
+}
+.icon-btn:hover { background: var(--gold3); }
+.tabbar {
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+  background: rgba(255, 253, 247, .8); border: 1px solid var(--line);
+  border-radius: 18px; padding: 6px; margin-bottom: 18px; box-shadow: var(--shadow2);
+}
+.tabbar button {
+  border: 0; border-radius: 13px; padding: 10px 15px; color: var(--brown2);
+  background: transparent; font-weight: 800; font-size: 13px;
+}
+.tabbar button:hover { color: var(--ink); background: var(--gold3); }
+.tabbar button.active { color: var(--ink); background: var(--gold); box-shadow: 0 3px 0 #d99a26; }
+.tabbar .tab-api { margin-left: auto; color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 800; padding: 8px 10px; }
+.view { display: none; animation: appear .2s ease; }
+.view.active { display: block; }
+@keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; } }
+.hero {
+  display: grid; grid-template-columns: 1.35fr .65fr; gap: 18px;
+  background: linear-gradient(120deg, #ffe8af 0%, #fff8e6 54%, #ffe1ba 100%);
+  border: 1px solid #eccb85; border-radius: 28px; padding: 26px;
+  box-shadow: var(--shadow); position: relative; overflow: hidden; margin-bottom: 16px;
+}
+.hero::after {
+  content: "🐾"; position: absolute; right: 30%; bottom: -18px;
+  font-size: 100px; color: rgba(122, 78, 45, .08); transform: rotate(-18deg);
+}
+.eyebrow { color: var(--brown2); font-size: 11px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; }
+.hero h1 { font: 800 40px/1.05 "Trebuchet MS", "Comic Sans MS", sans-serif; letter-spacing: -1.4px; margin: 8px 0 4px; }
+.hero p { margin: 0 0 18px; color: var(--brown2); max-width: 410px; }
+.hero-balance {
+  display: flex; align-items: baseline; gap: 9px; font: 900 42px/1 "Trebuchet MS", "Comic Sans MS", sans-serif;
+  letter-spacing: -1.5px; color: var(--ink); position: relative; z-index: 1;
+}
+.hero-balance .unit { font: 800 13px/1 "Nunito", sans-serif; letter-spacing: 1px; color: var(--brown2); }
+.wallet-line { display: flex; align-items: center; gap: 8px; color: var(--brown2); font-size: 12px; font-weight: 700; margin-top: 7px; }
+.hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.hero-art { position: relative; display: flex; align-items: center; justify-content: center; min-height: 190px; }
+.hero-art img {
+  width: min(245px, 90%); aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+  border: 5px solid rgba(255, 253, 247, .88); box-shadow: 0 18px 30px rgba(122, 78, 45, .18);
+  position: relative; z-index: 1;
+}
+.sticker {
+  position: absolute; z-index: 2; right: 5%; bottom: 3%; transform: rotate(7deg);
+  background: var(--paper); color: var(--brown); border: 2px solid var(--brown);
+  padding: 7px 12px; border-radius: 13px; font: 900 12px/1.1 "Trebuchet MS", sans-serif;
+  box-shadow: 4px 4px 0 rgba(122, 78, 45, .18); text-align: center;
+}
+.sticker small { display: block; font: 700 9px/1.2 "Nunito", sans-serif; color: var(--brown2); }
+.onboard {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 21px;
+  padding: 16px 18px; margin-bottom: 18px; box-shadow: var(--shadow2);
+}
+.onboard-title { font-weight: 900; }
+.onboard-title span { color: var(--brown2); font-weight: 600; }
+.steps { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.step {
+  display: flex; align-items: center; gap: 7px; border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 10px; font-size: 12px; color: var(--brown2);
+  background: var(--paper2);
+}
+.step.done { color: var(--green); border-color: #b6ddc7; background: var(--green2); }
+.step-num {
+  display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gold); color: var(--ink); font-size: 10px; font-weight: 900;
+}
+.step.done .step-num { background: var(--green); color: #fff; }
+.onboard-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 21px;
+  padding: 17px; box-shadow: var(--shadow2);
+}
+.card h2, .card h3 { margin: 0; font-size: 12px; color: var(--brown2); font-weight: 900; letter-spacing: .5px; text-transform: uppercase; }
+.card.span2 { grid-column: span 2; }
+.metric { font: 900 25px/1.1 "Trebuchet MS", sans-serif; margin: 8px 0 4px; letter-spacing: -.5px; }
+.metric.small { font-size: 19px; }
+.hint { color: #9a7658; font-size: 12px; }
+.tag { color: var(--brown2); font-size: 12px; font-weight: 800; }
+.sectionhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 24px 0 11px; }
+.sectionhead h2 { margin: 0; font: 900 20px/1.2 "Trebuchet MS", sans-serif; color: var(--ink); }
+.sectionhead .hint { font-weight: 700; }
+.row { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+  background: var(--paper2); color: var(--ink); font-weight: 900; box-shadow: 0 2px 0 rgba(122, 78, 45, .08);
+}
+.btn:hover { background: #ffe7ae; border-color: #dfbb78; }
+.btn.primary { background: var(--gold); border-color: #dca52f; color: var(--ink); box-shadow: 0 4px 0 #d99a26; }
+.btn.primary:hover { background: var(--gold2); }
+.btn.dark { background: var(--brown); border-color: var(--brown); color: #fff8ec; }
+.btn.dark:hover { background: #5d3921; }
+.btn.ghost { background: transparent; box-shadow: none; }
+.btn.danger { color: var(--red); border-color: #ebc1b6; background: var(--red2); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+label { display: block; color: var(--brown2); font-size: 12px; font-weight: 900; margin: 0 0 5px; }
+input[type=text], input[type=password], input[type=number], select {
+  width: 100%; background: #fffaf0; color: var(--ink); border: 1px solid #dfc79f;
+  border-radius: 12px; padding: 12px 13px; outline: none;
+}
+input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(244, 185, 66, .22); }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.form { display: grid; gap: 13px; max-width: 650px; }
+.formrow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.notice { border: 1px solid #e3bd74; background: #fff4d4; color: #69451f; border-radius: 15px; padding: 13px 15px; margin-bottom: 15px; font-size: 13px; }
+.notice.bad { border-color: #e7b3a5; background: var(--red2); color: #823d2e; }
+.notice strong { color: var(--ink); }
+.notice .btn { padding: 7px 11px; font-size: 12px; margin-left: 8px; }
+.addressbox { display: flex; gap: 8px; align-items: center; background: #fffaf0; border: 1px solid #dfc79f; border-radius: 14px; padding: 8px; margin-top: 10px; }
+.addressbox input { border: 0; background: transparent; box-shadow: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 11px 9px; border-bottom: 1px solid #f0dfc4; font-size: 13px; }
+th { color: var(--brown2); font-size: 10px; text-transform: uppercase; letter-spacing: .8px; font-weight: 900; }
+tbody tr:hover { background: #fff6e1; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.muted { color: #a98566; }
+.ok { color: var(--green); }
+.bad { color: var(--red); }
+.gold { color: #a66d15; }
+.empty { padding: 24px 10px; color: #a98566; text-align: center; }
+.list { display: grid; gap: 7px; }
+.item { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #f0dfc4; padding: 9px 0; font-size: 13px; }
+.item:last-child { border-bottom: 0; }
+.item .right { text-align: right; }
+.kv { display: grid; grid-template-columns: 135px 1fr; gap: 7px 12px; font-size: 13px; }
+.kv dt { color: var(--brown2); font-weight: 700; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+.tip { display: flex; gap: 10px; align-items: flex-start; background: #fff4d4; border: 1px dashed #dcbb83; border-radius: 14px; padding: 12px; color: #79532e; font-size: 12px; }
+.tip b { white-space: nowrap; }
+.big-mascot { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: var(--shadow2); }
+.privacy .amount-sensitive { filter: blur(8px); user-select: none; }
+footer { color: #ad8a6b; font-size: 11px; margin-top: 28px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid #eeddc2; padding-top: 16px; }
+#toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--paper);
+  border: 1px solid #dfc79f; border-radius: 14px; padding: 12px 15px; max-width: 420px;
+  box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: .18s ease; font-size: 13px; overflow-wrap: anywhere;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+#toast.bad { border-color: #e7b3a5; background: var(--red2); color: #74372a; }
+dialog {
+  border: 1px solid #dfc79f; border-radius: 22px; padding: 0; max-width: 430px;
+  width: calc(100% - 28px); background: var(--paper); color: var(--ink);
+  box-shadow: 0 30px 80px rgba(58, 40, 27, .30);
+}
+dialog::backdrop { background: rgba(58, 40, 27, .38); backdrop-filter: blur(3px); }
+.modal-inner { padding: 22px; }
+.modal-inner h2 { font: 900 24px/1.2 "Trebuchet MS", sans-serif; margin: 0 0 6px; }
+.modal-inner p { color: var(--brown2); font-size: 13px; margin: 0 0 14px; }
+.review { background: #fff5d9; border-radius: 14px; padding: 13px; margin: 12px 0; font-size: 13px; }
+.review div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.review span { color: var(--brown2); }
+.review b { text-align: right; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .card.span2 { grid-column: span 2; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { min-height: 150px; margin-top: -5px; }
+  .hero-art img { width: 170px; }
+}
+@media (max-width: 580px) {
+  .page { padding: 14px 12px 30px; }
+  .hero { padding: 19px; border-radius: 23px; }
+  .hero h1 { font-size: 32px; }
+  .hero-balance { font-size: 32px; }
+  .grid { grid-template-columns: 1fr; }
+  .card.span2 { grid-column: span 1; }
+  .formrow { grid-template-columns: 1fr; }
+  .tabbar { border-radius: 15px; }
+  .tabbar button { padding: 8px 10px; font-size: 12px; }
+  .tabbar .tab-api { display: none; }
+  .onboard { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .kv dd { margin-bottom: 8px; }
+  .site-head { align-items: flex-start; }
+  .wordmark { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-head">
+    <a class="brand" href="/" aria-label="LiteDoge home">
+      <img class="brand-img" src="/assets/shibe-hero.jpg" alt="Shiba Inu mascot">
+      <div>
+        <div class="wordmark">Lite<span>Doge</span></div>
+        <div class="tagline">Such wallet · Very secure</div>
+      </div>
+    </a>
+    <div class="head-actions">
+      <div class="status"><span id="statusDot" class="dot wait"></span><span id="statusText">Connecting…</span></div>
+      <button class="icon-btn" id="helpTop" title="Wallet help" aria-label="Wallet help">?</button>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Wallet sections">
+    <button class="active" data-view="overview">Overview</button>
+    <button data-view="send">Send</button>
+    <button data-view="receive">Receive</button>
+    <button data-view="transactions">Transactions</button>
+    <button data-view="staking">Staking</button>
+    <button data-view="settings">Settings</button>
+    <a class="tab-api" href="/api/v1/openapi.json" target="_blank" rel="noopener">API docs ↗</a>
+  </nav>
+
+  <div id="offline" class="notice bad" hidden>
+    <strong>Wow. The node is offline.</strong>
+    <span id="offlineText">Start the node, then refresh.</span>
+    <button class="btn" id="startNodeTop" type="button">Start node</button>
+  </div>
+
+  <main>
+    <section class="view active" id="view-overview">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Wow. Your LiteDoge home.</div>
+          <h1>Hello, shibe.</h1>
+          <p>Much balance. Very safe. One happy wallet for your LDOGE.</p>
+          <div class="hero-balance"><span class="amount-sensitive" id="balance">—</span><span class="unit">LDOGE</span></div>
+          <div class="wallet-line"><span class="amount-sensitive" id="walletName">No wallet loaded</span><span>·</span><span id="walletState">—</span></div>
+          <div class="hero-actions">
+            <button class="btn primary" data-goto="send" type="button">Send LDOGE</button>
+            <button class="btn dark" data-goto="receive" type="button">Receive</button>
+            <button class="btn ghost" id="hideBalance" type="button" aria-label="Hide balance">Hide amounts</button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="/assets/shibe-hero.jpg" alt="Happy Shiba Inu">
+          <div class="sticker">to the moon<small>one block at a time</small></div>
+        </div>
+      </div>
+
+      <div class="onboard" id="onboarding">
+        <div>
+          <div class="onboard-title">New shibe? <span>Three easy steps.</span></div>
+          <div class="steps">
+            <div class="step" id="stepNode"><span class="step-num">1</span> Start node <span id="stepNodeState">waiting</span></div>
+            <div class="step" id="stepWallet"><span class="step-num">2</span> Wallet ready <span id="stepWalletState">waiting</span></div>
+            <div class="step" id="stepBackup"><span class="step-num">3</span> Back up <span>in Settings</span></div>
+          </div>
+        </div>
+        <div class="onboard-actions">
+          <button class="btn primary" id="startNodeOnboard" type="button">Start node</button>
+          <button class="btn" data-goto="settings" type="button">Open Settings</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Block height</h2>
+          <div class="metric" id="height">—</div>
+          <div class="hint" id="chainName">—</div>
+        </div>
+        <div class="card">
+          <h2>Connections</h2>
+          <div class="metric" id="connections">—</div>
+          <div class="hint" id="nodeVersion">—</div>
+        </div>
+        <div class="card">
+          <h2>Immature</h2>
+          <div class="metric small amount-sensitive" id="immature">—</div>
+          <div class="hint">Minting rewards maturing</div>
+        </div>
+        <div class="card">
+          <h2>Unconfirmed</h2>
+          <div class="metric small amount-sensitive" id="unconfirmed">—</div>
+          <div class="hint">Waiting for the network</div>
+        </div>
+        <div class="card span2">
+          <h2>Network</h2>
+          <dl class="kv" style="margin-top:10px">
+            <dt>Version</dt><dd id="subversion">—</dd>
+            <dt>Chain</dt><dd id="chainLabel">—</dd>
+            <dt>Sync</dt><dd id="verification">—</dd>
+            <dt>Last update</dt><dd id="lastUpdated">—</dd>
+          </dl>
+        </div>
+        <div class="card span2">
+          <h2>Wallet</h2>
+          <dl class="kv" style="margin-top:10px">
+            <dt>Name</dt><dd id="walletDetailName">—</dd>
+            <dt>Format</dt><dd id="walletDetailFormat">—</dd>
+            <dt>Transactions</dt><dd id="walletDetailTx">—</dd>
+            <dt>Private keys</dt><dd id="walletDetailKeys">—</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="sectionhead">
+        <h2>Recent activity</h2>
+        <div class="row">
+          <button class="btn ghost" data-goto="transactions" type="button">See all</button>
+          <button class="btn ghost" id="refreshBtn" type="button">Refresh</button>
+        </div>
+      </div>
+      <div class="card" id="recentBox"><div class="empty">No transactions yet. Such calm. 🐾</div></div>
+    </section>
+
+    <section class="view" id="view-send">
+      <div class="sectionhead"><h2>Send LiteDoge</h2><span class="hint">Double-check the address. Crypto cannot be undone.</span></div>
+      <div class="grid">
+        <div class="card span2">
+          <form class="form" id="sendForm">
+            <div>
+              <label for="sendAddress">Destination address</label>
+              <input id="sendAddress" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a LiteDoge address" required>
+            </div>
+            <div class="formrow">
+              <div>
+                <label for="sendAmount">Amount (LDOGE)</label>
+                <input id="sendAmount" type="number" min="0.00000001" step="0.00000001" placeholder="0.00000000" required>
+              </div>
+              <div>
+                <label for="sendPass">Wallet passphrase (if locked)</label>
+                <input class="sr-only" type="text" name="wallet-user" autocomplete="username" value="litedoge" tabindex="-1">
+                <input id="sendPass" type="password" autocomplete="current-password" placeholder="Optional">
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn primary" type="submit" id="sendBtn">Review payment</button>
+              <button class="btn ghost" id="pasteAddress" type="button">Paste address</button>
+            </div>
+            <div class="hint" id="sendResult"></div>
+            <div class="tip"><b>🐾 Shibe tip:</b><span>Ask the receiver to send the address in writing. A small test send is a good habit for large payments.</span></div>
+          </form>
+        </div>
+        <div class="card">
+          <div style="text-align:center">
+            <img class="big-mascot" src="/assets/shibe-hero.jpg" alt="Shiba mascot">
+            <h3 style="margin-top:12px">Much safe. Very careful.</h3>
+            <p class="hint">Your keys stay in your node wallet. LiteDoge never sends your passphrase to the website.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-receive">
+      <div class="sectionhead"><h2>Receive LiteDoge</h2><span class="hint">Legacy addresses work with the widest range of wallets.</span></div>
+      <div class="grid">
+        <div class="card span2">
+          <h3>Your receiving address</h3>
+          <div class="addressbox">
+            <input id="receiveAddress" type="text" readonly placeholder="Make an address to begin" aria-label="Receiving address">
+            <button class="btn" id="copyAddress" type="button">Copy</button>
+          </div>
+          <div class="row" style="margin-top:13px">
+            <button class="btn primary" id="newAddressBtn" type="button">New address</button>
+            <button class="btn ghost" data-goto="settings" type="button">Back up wallet</button>
+          </div>
+          <div class="tip" style="margin-top:15px"><b>🐕 Shibe says:</b><span>Only share this public address. Never share a private key or a wallet file.</span></div>
+        </div>
+        <div class="card">
+          <div style="text-align:center">
+            <img class="big-mascot" src="/assets/shibe-hero.jpg" alt="Shiba mascot">
+            <h3 style="margin-top:12px">Wow. Incoming.</h3>
+            <p class="hint">The balance appears after the network confirms the payment. Much patience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-transactions">
+      <div class="sectionhead"><h2>Transactions</h2><button class="btn" id="txRefresh" type="button">Refresh</button></div>
+      <div class="card" id="txBox"><div class="empty">No transactions yet. 🐾</div></div>
+    </section>
+
+    <section class="view" id="view-staking">
+      <div class="sectionhead"><h2>Staking</h2><span class="hint">Minting uses mature wallet outputs. Such wow.</span></div>
+      <div class="grid">
+        <div class="card"><h2>Wallet unlocked</h2><div class="metric small" id="stakeUnlocked">—</div><div class="hint">Unlock for staking only.</div></div>
+        <div class="card"><h2>Mature outputs</h2><div class="metric small" id="stakeMature">—</div><div class="hint">Ready to mint.</div></div>
+        <div class="card"><h2>Coin-day weight</h2><div class="metric small" id="stakeWeight">—</div><div class="hint">More weight, more chance.</div></div>
+        <div class="card"><h2>Best 24h chance</h2><div class="metric small" id="stakeChance">—</div><div class="hint">From the node estimate.</div></div>
+        <div class="card span2">
+          <h3>Unlock for staking</h3>
+          <form class="form" id="unlockForm" style="margin-top:10px">
+            <div class="formrow">
+              <div>
+                <label for="stakePass">Wallet passphrase</label>
+                <input class="sr-only" type="text" name="wallet-user" autocomplete="username" value="litedoge" tabindex="-1">
+                <input id="stakePass" type="password" autocomplete="current-password" placeholder="Passphrase">
+              </div>
+              <div><label for="stakeDays">Unlock period (days)</label><input id="stakeDays" type="number" min="1" max="365" value="7"></div>
+            </div>
+            <div class="row">
+              <button class="btn primary" type="submit">Unlock for staking</button>
+              <button class="btn danger" type="button" id="lockBtn">Lock wallet</button>
+            </div>
+          </form>
+        </div>
+        <div class="card span2">
+          <h3>Minting outputs</h3>
+          <div id="mintBox" style="margin-top:10px"><div class="empty">Open this page to load staking data.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="sectionhead"><h2>Settings</h2><span class="hint">Local files, wallet backup, and node control.</span></div>
+      <div class="grid">
+        <div class="card span2">
+          <h3>Paths</h3>
+          <dl class="kv" style="margin-top:10px">
+            <dt>Node program</dt><dd id="setNode">—</dd>
+            <dt>Data folder</dt><dd id="setData">—</dd>
+            <dt>Config file</dt><dd id="setConfig">—</dd>
+            <dt>Web address</dt><dd>127.0.0.1 only</dd>
+          </dl>
+        </div>
+        <div class="card span2">
+          <h3>Wallet backup</h3>
+          <p class="hint">Write a copy in the data folder. Keep a second copy on a safe disk.</p>
+          <button class="btn primary" id="backupBtn" type="button">Back up wallet</button>
+          <div class="hint" id="backupResult" style="margin-top:10px"></div>
+          <div class="tip" style="margin-top:14px"><b>🐾 Shibe tip:</b><span>A backup is love. Do it before you move or restore a wallet.</span></div>
+        </div>
+        <div class="card span2">
+          <h3>Node control</h3>
+          <p class="hint">Start the packaged node. The page talks to a local proxy; your RPC password never goes to the browser.</p>
+          <div class="row">
+            <button class="btn primary" id="startNodeSettings" type="button">Start node</button>
+            <button class="btn" id="refreshSettings" type="button">Refresh status</button>
+          </div>
+          <div class="hint" id="settingsStatus" style="margin-top:10px"></div>
+        </div>
+        <div class="card span2">
+          <h3>Platform API</h3>
+          <p class="hint">Local REST endpoints for a crypto platform, bot, or exchange integration.</p>
+          <div class="addressbox"><input id="apiBase" type="text" readonly value="http://127.0.0.1:8080/api/v1"><button class="btn" id="copyApi" type="button">Copy</button></div>
+          <div class="row" style="margin-top:10px"><a class="btn" href="/api/v1/openapi.json" target="_blank" rel="noopener">Open API spec ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>LiteDoge Wallet · made for shibes 🐾</span>
+    <span id="footerVersion">RPC 127.0.0.1</span>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="sendConfirm">
+  <div class="modal-inner">
+    <h2>Send this payment?</h2>
+    <p>Much important. Check every detail before you send.</p>
+    <div class="review">
+      <div><span>To</span><b id="reviewAddress">—</b></div>
+      <div><span>Amount</span><b id="reviewAmount">—</b></div>
+      <div><span>Network fee</span><b>Added by the node</b></div>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn ghost" id="cancelSend" type="button">Go back</button>
+      <button class="btn primary" id="confirmSend" type="button">Yes, send</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+let refreshing = false;
+let pendingSend = null;
+
+function esc(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function amount(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n.toFixed(8) : "—";
+}
+function integer(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n.toLocaleString() : "—";
+}
+function dateText(seconds) {
+  return seconds ? new Date(Number(seconds) * 1000).toLocaleString() : "—";
+}
+function toast(message, bad = false) {
+  const box = $("toast");
+  box.textContent = message;
+  box.className = "show" + (bad ? " bad" : "");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { box.className = ""; }, 5200);
+}
+function setStatus(text, kind) {
+  $("statusText").textContent = text;
+  $("statusDot").className = "dot " + (kind || "wait");
+}
+async function jsonFetch(path, options) {
+  const response = await fetch(path, options);
+  let data = {};
+  try { data = await response.json(); } catch (_) { data = {}; }
+  if (!response.ok) {
+    throw new Error((data.error && (data.error.message || data.error)) || "Request failed");
+  }
+  return data;
+}
+async function rpc(method, params = []) {
+  const data = await jsonFetch("/rpc", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "1.0", id: "web", method, params })
+  });
+  if (data.error) throw new Error(data.error.message || "RPC error");
+  return data.result;
+}
+async function ensureWallet() {
+  await jsonFetch("/ensure-wallet", { method: "POST" });
+}
+function setSetup(nodeOk, walletOk) {
+  $("stepNode").classList.toggle("done", nodeOk);
+  $("stepNodeState").textContent = nodeOk ? "ready" : "waiting";
+  $("stepWallet").classList.toggle("done", walletOk);
+  $("stepWalletState").textContent = walletOk ? "ready" : "waiting";
+  $("startNodeOnboard").hidden = nodeOk;
+  $("startNodeTop").hidden = nodeOk;
+}
+function setOffline(message) {
+  $("offline").hidden = false;
+  $("offlineText").textContent = message || "Start the node, then refresh.";
+  setStatus("Node offline", "bad");
+  setSetup(false, false);
+}
+function setOnline(walletOk) {
+  $("offline").hidden = true;
+  setStatus("Node connected", "ok");
+  setSetup(true, walletOk);
+}
+async function startNode() {
+  setStatus("Starting the node…", "wait");
+  try {
+    await jsonFetch("/start-node", { method: "POST" });
+    toast("Node start requested. Waiting for the node…");
+    setTimeout(refresh, 1500);
+    setTimeout(refresh, 4000);
+  } catch (error) {
+    toast(error.message, true);
+    setStatus("Node offline", "bad");
+  }
+}
+async function loadHealth() {
+  try {
+    const health = await jsonFetch("/health");
+    $("setNode").textContent = health.node || "—";
+    $("setData").textContent = health.dataDir || "—";
+    $("setConfig").textContent = health.config || "—";
+  } catch (_) {}
+}
+function renderRecent(transactions) {
+  const box = $("recentBox");
+  if (!Array.isArray(transactions) || !transactions.length) {
+    box.innerHTML = '<div class="empty">No transactions yet. Such calm. 🐾</div>';
+    return;
+  }
+  box.innerHTML = '<div class="list">' + transactions.slice(0, 6).map((tx) => {
+    const debit = Number(tx.amount) < 0;
+    return `<div class="item"><div><div>${esc(tx.category || "transaction")}</div><div class="hint mono">${esc((tx.address || tx.txid || "").slice(0, 32))}</div></div><div class="right"><div class="${debit ? "bad" : "ok"}">${debit ? "" : "+"}${amount(tx.amount)} LDOGE</div><div class="hint">${integer(tx.confirmations)} conf.</div></div></div>`;
+  }).join("") + "</div>";
+}
+function renderTransactions(transactions) {
+  const box = $("txBox");
+  if (!Array.isArray(transactions) || !transactions.length) {
+    box.innerHTML = '<div class="empty">No transactions yet. Much empty. 🐾</div>';
+    return;
+  }
+  const rows = transactions.map((tx) => {
+    const debit = Number(tx.amount) < 0;
+    return `<tr><td>${esc(tx.category || "—")}</td><td class="mono">${esc(tx.address || "—")}</td><td class="${debit ? "bad" : "ok"}">${debit ? "" : "+"}${amount(tx.amount)}</td><td>${integer(tx.confirmations)}</td><td class="muted">${esc(dateText(tx.time))}</td></tr>`;
+  }).join("");
+  box.innerHTML = `<div style="overflow:auto"><table><thead><tr><th>Type</th><th>Address</th><th>Amount</th><th>Conf.</th><th>Time</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function renderMinting(mints) {
+  const box = $("mintBox");
+  if (!Array.isArray(mints) || !mints.length) {
+    box.innerHTML = '<div class="empty">No minting outputs yet. Keep the node online. 🐕</div>';
+    return;
+  }
+  const rows = mints.map((mint) => `<tr><td class="mono">${esc(mint.txid || "—")}</td><td>${amount(mint.amount)}</td><td>${integer(mint["coin-day-weight"])}</td><td>${esc(mint.status || "—")}</td></tr>`).join("");
+  box.innerHTML = `<div style="overflow:auto"><table><thead><tr><th>Transaction</th><th>Amount</th><th>Weight</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+async function refreshStaking() {
+  try {
+    const minting = await rpc("listminting", [100]);
+    let mature = 0, weight = 0, best = 0;
+    if (Array.isArray(minting)) {
+      for (const mint of minting) {
+        if (mint.status === "mature") mature++;
+        weight += Number(mint["coin-day-weight"]) || 0;
+        best = Math.max(best, Number(mint["minting-probability-24h"]) || 0);
+      }
+    }
+    $("stakeMature").textContent = integer(mature);
+    $("stakeWeight").textContent = integer(weight);
+    $("stakeChance").textContent = (best * 100).toFixed(4) + "%";
+    renderMinting(minting);
+    try {
+      const wallet = await rpc("getwalletinfo");
+      $("stakeUnlocked").textContent = Number(wallet.unlocked_until || 0) > Math.floor(Date.now() / 1000) ? "Yes" : "No";
+    } catch (_) {}
+  } catch (error) {
+    $("mintBox").innerHTML = `<div class="empty">${esc(error.message)}</div>`;
+  }
+}
+async function refreshTransactions() {
+  try { renderTransactions(await rpc("listtransactions", ["*", 100])); }
+  catch (error) { $("txBox").innerHTML = `<div class="empty">${esc(error.message)}</div>`; }
+}
+async function refresh() {
+  if (refreshing) return;
+  refreshing = true;
+  setStatus("Refreshing…", "wait");
+  try {
+    const chain = await rpc("getblockchaininfo");
+    const network = await rpc("getnetworkinfo");
+    let wallet;
+    try { wallet = await rpc("getwalletinfo"); }
+    catch (_) { await ensureWallet(); wallet = await rpc("getwalletinfo"); }
+    setOnline(true);
+    $("balance").textContent = amount(wallet.balance);
+    $("immature").textContent = amount(wallet.immature_balance) + " LDOGE";
+    $("unconfirmed").textContent = amount(wallet.unconfirmed_balance) + " LDOGE";
+    $("walletName").textContent = wallet.walletname || "wallet";
+    $("walletState").textContent = Number(wallet.unlocked_until || 0) > Math.floor(Date.now() / 1000) ? "unlocked" : "locked";
+    $("height").textContent = integer(chain.blocks);
+    $("chainName").textContent = chain.chain || "—";
+    $("connections").textContent = integer(network.connections);
+    $("nodeVersion").textContent = network.subversion || "—";
+    $("subversion").textContent = network.subversion || "—";
+    $("chainLabel").textContent = chain.chain || "—";
+    $("verification").textContent = chain.verificationprogress != null ? (Number(chain.verificationprogress) * 100).toFixed(2) + "%" : "—";
+    $("lastUpdated").textContent = new Date().toLocaleTimeString();
+    $("walletDetailName").textContent = wallet.walletname || "wallet";
+    $("walletDetailFormat").textContent = wallet.format || "—";
+    $("walletDetailTx").textContent = integer(wallet.txcount);
+    $("walletDetailKeys").textContent = wallet.private_keys_enabled ? "Enabled" : "Disabled";
+    $("footerVersion").textContent = network.subversion || "RPC 127.0.0.1";
+    renderRecent(await rpc("listtransactions", ["*", 20]));
+    if ($("view-transactions").classList.contains("active")) await refreshTransactions();
+    if ($("view-staking").classList.contains("active")) await refreshStaking();
+  } catch (error) {
+    setOffline(error.message);
+    $("balance").textContent = "—";
+  } finally {
+    refreshing = false;
+  }
+}
+function switchView(name) {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + name));
+  document.querySelectorAll(".tabbar button[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+  if (name === "transactions") refreshTransactions();
+  if (name === "staking") refreshStaking();
+  if (name === "settings") loadHealth();
+  if (name === "receive" && !$("receiveAddress").value) newAddress();
+}
+async function newAddress() {
+  try {
+    $("receiveAddress").value = await rpc("getnewaddress", ["", "legacy"]);
+    toast("New address made. Back up the wallet to keep it safe.");
+  } catch (error) { toast(error.message, true); }
+}
+document.querySelectorAll(".tabbar button[data-view]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.goto)));
+$("refreshBtn").addEventListener("click", refresh);
+$("txRefresh").addEventListener("click", refreshTransactions);
+$("startNodeTop").addEventListener("click", startNode);
+$("startNodeOnboard").addEventListener("click", startNode);
+$("startNodeSettings").addEventListener("click", startNode);
+$("refreshSettings").addEventListener("click", refresh);
+$("newAddressBtn").addEventListener("click", newAddress);
+$("hideBalance").addEventListener("click", () => {
+  document.body.classList.toggle("privacy");
+  $("hideBalance").textContent = document.body.classList.contains("privacy") ? "Show amounts" : "Hide amounts";
+});
+$("helpTop").addEventListener("click", () => switchView("settings"));
+$("copyAddress").addEventListener("click", async () => {
+  const value = $("receiveAddress").value;
+  if (!value) { toast("Make an address first.", true); return; }
+  try { await navigator.clipboard.writeText(value); toast("Address copied. Wow."); }
+  catch (_) { $("receiveAddress").select(); document.execCommand("copy"); toast("Address copied. Wow."); }
+});
+$("copyApi").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("apiBase").value); toast("API address copied."); }
+  catch (_) { toast("Copy failed.", true); }
+});
+$("pasteAddress").addEventListener("click", async () => {
+  try { $("sendAddress").value = await navigator.clipboard.readText(); }
+  catch (_) { toast("Use your keyboard to paste the address.", true); }
+});
+$("sendForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const address = $("sendAddress").value.trim();
+  const value = Number($("sendAmount").value);
+  if (!address) { toast("Enter a destination address.", true); return; }
+  if (!Number.isFinite(value) || value <= 0) { toast("Enter a valid amount.", true); return; }
+  pendingSend = { address, value, pass: $("sendPass").value };
+  $("reviewAddress").textContent = address;
+  $("reviewAmount").textContent = amount(value) + " LDOGE";
+  if ($("sendConfirm").showModal) $("sendConfirm").showModal();
+  else sendPending();
+});
+async function sendPending() {
+  if (!pendingSend) return;
+  const payment = pendingSend;
+  pendingSend = null;
+  $("sendBtn").disabled = true;
+  try {
+    if (payment.pass) await rpc("walletpassphrase", [payment.pass, 120, true]);
+    const txid = await rpc("sendtoaddress", [payment.address, payment.value]);
+    if (payment.pass) { try { await rpc("walletlock"); } catch (_) {} }
+    $("sendResult").innerHTML = `Sent. Transaction ID: <span class="mono">${esc(txid)}</span>`;
+    $("sendAddress").value = "";
+    $("sendAmount").value = "";
+    $("sendPass").value = "";
+    toast("Payment sent. To the moon. 🌕");
+    refresh();
+  } catch (error) {
+    $("sendResult").textContent = error.message;
+    toast(error.message, true);
+  } finally { $("sendBtn").disabled = false; }
+}
+$("confirmSend").addEventListener("click", () => { $("sendConfirm").close(); sendPending(); });
+$("cancelSend").addEventListener("click", () => { $("sendConfirm").close(); pendingSend = null; });
+$("unlockForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const pass = $("stakePass").value;
+  const days = Math.max(1, Math.min(365, Number($("stakeDays").value) || 7));
+  if (!pass) { toast("Enter the wallet passphrase.", true); return; }
+  try {
+    await rpc("walletpassphrase", [pass, days * 86400, true]);
+    $("stakePass").value = "";
+    toast("Unlocked for staking. Much mint.");
+    refreshStaking();
+  } catch (error) { toast(error.message, true); }
+});
+$("lockBtn").addEventListener("click", async () => {
+  try { await rpc("walletlock"); toast("Wallet locked."); refreshStaking(); }
+  catch (error) { toast(error.message, true); }
+});
+$("backupBtn").addEventListener("click", async () => {
+  try {
+    const result = await jsonFetch("/backup", { method: "POST" });
+    $("backupResult").textContent = "Saved: " + result.result;
+    toast("Wallet backup saved. Such safe.");
+  } catch (error) { $("backupResult").textContent = error.message; toast(error.message, true); }
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+$("apiBase").value = location.origin + "/api/v1";
+loadHealth();
+refresh();
+setInterval(() => { if (!document.hidden) refresh(); }, 10000);
+</script>
+</body>
+</html>
