@@ -1,4 +1,4 @@
-# LiteDoge Wallet — Bitcoin, Dogecoin & LDOGE in Your Pocket
+# LiteDoge Wallet — Android and Desktop
 
 A native Android wallet for **Bitcoin**, **Dogecoin** and **LiteDoge (LDOGE)**. Keys are
 non-custodial and stay on the phone, transactions are signed on-device, and the wallet includes
@@ -12,14 +12,25 @@ node over RPC and ships an offline code assistant.
 </p>
 <p align="center"><sub><b>Wallet</b> · <b>Native BTC &amp; DOGE</b> · <b>Portfolio watching</b></sub></p>
 
-This repository collects the full source, the LiteDoge Pay starter, the terminal app, the
-reference LiteDoge core trees, screenshots, patches, build logs, and a curated record of the
-session that produced them.
+## Desktop wallet (Windows and Linux)
+
+The `desktop/` folder is a separate local-first LiteDoge wallet. It runs a full
+`litedoged` node and CLI, a native Windows wallet window, and a Shiba-themed
+web wallet on `127.0.0.1`. It also has a local REST API for platforms and bots.
+Keys stay on the computer. It does not share keys with the Android app.
+
+Desktop builds are in the
+[desktop-v1.0.0 release](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/desktop-v1.0.0).
+Read [desktop/README.md](desktop/README.md) for setup, warnings, and API details.
+
+This repository collects the Android app, the Windows/Linux desktop wallet, the LiteDoge Pay
+starter, the terminal app, the reference LiteDoge core trees, screenshots, patches, build logs,
+and a curated record of the session that produced them.
 
 The wallet is built against the original LiteDoge (LDOGE) chain — the 2015 scrypt PoW/PoS
 chain in [`ldoge/LDOGE`](https://github.com/ldoge/LDOGE), not the later Solana token.
 
-## Signed builds
+## Android signed builds
 
 All three artifacts are attached to the
 [`android-v3.14.0.0` release](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/android-v3.14.0.0).
@@ -34,14 +45,37 @@ They are release assets rather than Git objects because the APK is about 837 MiB
 about 820 MiB, and the handoff ZIP about 913 MiB — all above GitHub's 100 MB per-file
 repository limit.
 
+Desktop builds are in the
+[desktop-v1.0.0 release](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/desktop-v1.0.0).
+
 The APK is arm64, Android 5.0+ (`minSdk 21`), signed with the LiteDoge upload key, and
 sideload-only. Most of its size is the bundled 1.3B Q4_K_M DeepSeek Coder model.
+
+## Warnings for users
+
+> [!WARNING]
+> This is experimental wallet software. Use small amounts first. Back up every key and seed.
+> There is no password recovery.
+
+- LiteDoge here is the original 2015 scrypt PoW/PoS chain, not the later Solana token.
+- Download builds only from this repository's Releases. Check the SHA-256 before you install.
+- **Android:** the APK is sideload-only. Do not install it from an unknown source.
+- **Android:** light mode trusts an explorer for address history. It is not SPV. The phone does
+  not stake; staking is done by a node.
+- **Android:** on API 21–22, key storage falls back to app-private plaintext. Back up every WIF.
+- **Desktop:** the web API is local-only. Do not expose port 8080 to the internet.
+- **Desktop:** the Windows programs are not code-signed. Windows SmartScreen may warn.
+- **Desktop:** staking needs an unlocked wallet. Use a mint-only unlock. A spending unlock can
+  move coins.
+- Run one node per wallet. Do not copy a wallet while its node is running.
+- No warranty. This is not financial advice.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `litedoge-android/` | Native Java wallet source, resources, self-tests, store listing, screenshots |
+| `desktop/` | Windows/Linux desktop wallet, full node, web GUI, REST API, and build scripts |
 | `litedoge-pay/` | LiteDoge Pay starter app, handoff notes and payment-flow sketch |
 | `litedoge-terminal/` | Separate-UID terminal app used by the wallet's Terminal tab |
 | `ldoge-src/` | Reference LiteDoge core tree used for formats and RPC behavior |
@@ -54,19 +88,116 @@ sideload-only. Most of its size is the bundled 1.3B Q4_K_M DeepSeek Coder model.
 | `CHAT.md` | Curated record of the requests, decisions and verification |
 | `ARCHIVE.md` | Manifest, exclusions, hashes and build commands |
 
-## Build and test
+## Build commands
 
-The Android app uses plain `aapt2`/`javac`/`d8`/`zipalign`/`apksigner`; there is no Gradle,
+### Android
+
+The Android app uses plain `aapt2`/`javac`/`d8`/`zipalign`/`apksigner`. There is no Gradle,
 Kotlin or AndroidX.
 
+Prerequisites:
+
+- JDK 17.
+- Android SDK platform 36 and build-tools 34.0.0.
+- `litedoge-android/libs/core-3.5.3.jar`.
+- Optional: `bundletool-all.jar` for the AAB.
+
+Build the terminal component first. The wallet bundles its APK:
+
 ```sh
-cd litedoge-android
+cd litedoge-terminal
+./build.sh
+cp LiteDogeTerminal-1.0.0.1.apk ../litedoge-android/assets/LiteDogeTerminal.apk
+```
+
+Build the wallet and run the self-tests:
+
+```sh
+cd ../litedoge-android
 BUNDLETOOL_JAR="$HOME/android-tools/bundletool.jar" ./build.sh
 ./selftest/run.sh
 ```
 
-See `litedoge-android/README.md` for the full build prerequisites and `litedoge-pay/HANDOFF.md`
-for the Pay starter. The 100-lesson Dogee assistant content remains at 100 distinct lessons.
+Outputs: `LiteDoge-3.14.0.0.apk` and, when bundletool is present,
+`LiteDoge-3.14.0.0.aab`.
+
+Install both components with a non-incremental install:
+
+```sh
+adb install --no-incremental -r ../litedoge-terminal/LiteDogeTerminal-1.0.0.1.apk
+adb install --no-incremental -r LiteDoge-3.14.0.0.apk
+```
+
+Release signing uses `release/upload.keystore` and `release/upload-key.properties`. Without
+them, `build.sh` signs with a debug key and says so. The keystore and its passwords are not in
+this repository.
+
+Optional independent crypto check:
+
+```sh
+python3 -m venv ~/venv
+~/venv/bin/pip install pycryptodome ecdsa base58
+~/venv/bin/python selftest/reference.py selftest-output.txt
+```
+
+See `litedoge-android/README.md` for the full prerequisites and `litedoge-pay/HANDOFF.md` for
+the Pay starter.
+
+### Desktop
+
+Prerequisites:
+
+- Linux x86_64 build host with `make` and a C++ toolchain.
+- The local `depends` tree. The scripts keep tools and output inside `desktop/`.
+- For Windows: a MinGW-w64 cross compiler. The build does not use Wine.
+
+Build the Linux node, CLI, web wallet, and package:
+
+```sh
+cd desktop
+make -C depends HOST=x86_64-pc-linux-gnu
+./build-linux.sh
+```
+
+Outputs: `dist/LiteDoge-Linux-x86_64/` and `LiteDoge-Linux-x86_64.tar.gz`.
+
+Build the Windows x64 node, native wallet, web wallet, and package:
+
+```sh
+make -C depends -j4 HOST=x86_64-w64-mingw32 \
+    NO_QT=1 NO_ZMQ=1 NO_UPNP=1 NO_NATPMP=1
+./build-node-win.sh
+```
+
+Outputs: `dist/LiteDoge-Windows-x64/` and `LiteDoge-Windows-x64.zip`.
+
+Build only the native Windows wallet or only the web wallet:
+
+```sh
+./build-wallet-win.sh
+./build-web.sh linux
+./build-web.sh windows
+```
+
+Run the Linux package from the repository root:
+
+```sh
+cd desktop
+tar xzf LiteDoge-Linux-x86_64.tar.gz
+cd LiteDoge-Linux-x86_64
+./litedoge-web
+```
+
+On Windows, extract `LiteDoge-Windows-x64.zip` and run `litedoge-wallet.exe` or
+`litedoge-web.exe`. Keep the `web` folder next to `litedoge-web.exe`.
+
+Test the Windows package on a clean Windows VM. Run this from `desktop/`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File contrib/windows/test-wallet-vm.ps1
+```
+
+See [desktop/README.md](desktop/README.md) for package details, API examples, and test notes.
 
 ## Security notes
 
