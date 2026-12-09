@@ -13,8 +13,24 @@ also has a stable local REST API for platform and bot integrations.
 
 ![LiteDoge desktop web wallet](docs/web-wallet.png)
 
-This is the desktop wallet project. It is separate from the Android wallet in
-`theedragon999-bot/LiteDoge-Wallet`.
+This is the desktop wallet part of `theedragon999-bot/LiteDoge-Wallet`. It lives in the
+`desktop/` folder. It is separate from the Android app and does not share keys with it.
+
+## Warnings for users
+
+> [!WARNING]
+> This is experimental wallet software. Use small amounts first. Back up every key and the
+> wallet folder. There is no password recovery.
+
+- The web API is local-only. Do not expose port 8080 to the internet.
+- The Windows programs are not code-signed. Windows SmartScreen may warn.
+- Staking needs an unlocked wallet. Use a mint-only unlock. A spending unlock can move coins.
+- Download builds only from this repository's Releases. Check the SHA-256 before you install.
+- LiteDoge here is the original 2015 scrypt PoW/PoS chain, not the later Solana token.
+- Run one node per wallet. Do not copy a wallet while its node is running.
+- The Windows build is cross-compiled. Test it on a clean Windows VM before you use it with
+  real coins.
+- No warranty. This is not financial advice.
 
 ## What is included
 
@@ -71,27 +87,53 @@ To use the node without the web page:
 The project uses the Bitcoin Core depends system. The scripts keep all build
 tools and output in the repository folder so the host system stays clean.
 
+### Prerequisites
+
+- Linux x86_64 build host with `make`, `git`, and a C++ toolchain.
+- The local `depends` tree. It is built inside `desktop/`.
+- For Windows: a MinGW-w64 cross compiler. The build does not use Wine.
+- Enough disk space for the depends tree, build folders, and packages.
+
+Run the commands from the `desktop/` folder.
+
 ### Linux
 
 ```sh
-make -C depends HOST=x86_64-pc-linux-gnu
+make -C depends -j"$(nproc)" HOST=x86_64-pc-linux-gnu
 ./build-linux.sh
 ```
 
-This creates `dist/LiteDoge-Linux-x86_64` and
-`LiteDoge-Linux-x86_64.tar.gz`.
+This builds `litedoged`, `litedoge-cli`, and `litedoge-web`. It creates
+`dist/LiteDoge-Linux-x86_64/` and `LiteDoge-Linux-x86_64.tar.gz`.
+
+Run the package:
+
+```sh
+tar xzf LiteDoge-Linux-x86_64.tar.gz
+cd LiteDoge-Linux-x86_64
+./litedoge-web
+```
 
 ### Windows x64 cross-build
 
 ```sh
-make -C depends -j4 HOST=x86_64-w64-mingw32 \
+make -C depends -j"$(nproc)" HOST=x86_64-w64-mingw32 \
     NO_QT=1 NO_ZMQ=1 NO_UPNP=1 NO_NATPMP=1
 ./build-node-win.sh
 ```
 
-This creates `dist/LiteDoge-Windows-x64` and
-`LiteDoge-Windows-x64.zip`. The package includes the needed MinGW runtime
-DLLs. The build does not use Wine.
+This builds the node, CLI, native wallet, and web wallet. It creates
+`dist/LiteDoge-Windows-x64/` and `LiteDoge-Windows-x64.zip`. The package includes
+the needed MinGW runtime DLLs. The build does not use Wine.
+
+### Native Windows wallet only
+
+```sh
+./build-wallet-win.sh
+```
+
+This creates `dist/LiteDoge-Windows-x64/litedoge-wallet.exe`. It needs the
+MinGW-w64 compiler.
 
 ### Web wallet only
 
@@ -99,6 +141,21 @@ DLLs. The build does not use Wine.
 ./build-web.sh linux
 ./build-web.sh windows
 ```
+
+This creates `dist/LiteDoge-Linux-x86_64/litedoge-web` or
+`dist/LiteDoge-Windows-x64/litedoge-web.exe` and copies the `web/` assets.
+
+### Test the Windows package
+
+Run this on a clean Windows VM:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File contrib/windows/test-wallet-vm.ps1
+```
+
+The script starts the wallet and node, checks the first-run config, and checks
+the local RPC calls. The Linux package is tested with the node, web wallet, API,
+backup, and page flows described below.
 
 ## Configuration
 
