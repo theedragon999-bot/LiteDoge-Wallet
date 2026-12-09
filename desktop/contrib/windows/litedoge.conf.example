@@ -1,0 +1,12 @@
+# LiteDoge node example configuration.
+# Copy this file to %APPDATA%\LiteDoge\litedoge.conf and change the password.
+
+server=1
+rpcuser=litedogerpc
+rpcpassword=CHANGE_THIS_PASSWORD
+rpcallowip=127.0.0.1
+rpcport=17015
+listen=1
+
+# Minting is on by default. Uncomment the next line to disable it.
+# nominting=1
