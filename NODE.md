@@ -1,5 +1,11 @@
 # LiteDoge node + Android wallet handoff
 
+> **Core version:** this handoff built `v3.6.0.1LiteDoge`. The LiteDoge core development
+> repository now ships
+> [3.6.1.9](https://github.com/nerdlabs-dev/LDOGE-DEV-2/releases/tag/3.6.1.9) with 222
+> checkpoints and builds for Windows, Linux and macOS. It is a drop-in for this guide: the RPC
+> calls the wallet uses are the same. Use 3.6.1.9 for a new node.
+
 This is the node half of the handoff. The wallet already has a **Light mode** that needs no node;
 the node is still the way to validate the chain, import a key for staking, or use the original
 RPC path.

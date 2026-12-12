@@ -12,23 +12,45 @@ node over RPC and ships an offline code assistant.
 </p>
 <p align="center"><sub><b>Wallet</b> · <b>Native BTC &amp; DOGE</b> · <b>Portfolio watching</b></sub></p>
 
-## Desktop wallet (Windows and Linux)
+## Which wallet do I need?
 
-The `desktop/` folder is a separate local-first LiteDoge wallet. It runs a full
-`litedoged` node and CLI, a native Windows wallet window, and a Shiba-themed
-web wallet on `127.0.0.1`. It also has a local REST API for platforms and bots.
-Keys stay on the computer. It does not share keys with the Android app.
+| You want | Download | Runs on |
+|---|---|---|
+| LiteDoge, Bitcoin and Dogecoin on a phone | [LiteDoge 3.14.0.0 APK](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/android-v3.14.0.0) | Android 5.0+, arm64 |
+| LiteDoge on a computer, with a web dashboard and a local API | [Desktop 1.0.0](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/desktop-v1.0.0) | Windows x64, Linux x86_64 |
+| The core LiteDoge GUI wallet and `litedoged` daemon | [LiteDoge 3.6.1.9](https://github.com/nerdlabs-dev/LDOGE-DEV-2/releases/tag/3.6.1.9) | Windows 64-bit and 32-bit, Linux, macOS |
 
-Desktop builds are in the
-[desktop-v1.0.0 release](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/desktop-v1.0.0).
-Read [desktop/README.md](desktop/README.md) for setup, warnings, and API details.
+All of them move LDOGE on the original chain. They do not share keys. Back up each wallet
+separately.
 
-This repository collects the Android app, the Windows/Linux desktop wallet, the LiteDoge Pay
-starter, the terminal app, the reference LiteDoge core trees, screenshots, patches, build logs,
-and a curated record of the session that produced them.
+## LiteDoge Core 3.6.1.9
 
-The wallet is built against the original LiteDoge (LDOGE) chain — the 2015 scrypt PoW/PoS
-chain in [`ldoge/LDOGE`](https://github.com/ldoge/LDOGE), not the later Solana token.
+The LiteDoge core development repository published **3.6.1.9** on 12 December 2026. It is newer
+than the last release in [`ldoge/LDOGE`](https://github.com/ldoge/LDOGE) (3.6.0.1, June 2022).
+The [3.6.1.9 release](https://github.com/nerdlabs-dev/LDOGE-DEV-2/releases/tag/3.6.1.9) brings:
+
+- **222 checkpoints**, the genesis block plus every 25,000 blocks to 5,525,000 (was 146, to
+  3,694,000). A node now rejects a fork below block 5,525,000, so an old fake chain is harder to
+  pass off.
+- **Builds for every main platform**: LiteDoge-Qt and `litedoged` for Windows 64-bit and
+  32-bit, Linux x86_64 (Ubuntu 22.04, plus an Ubuntu 18.04 build for older systems), and macOS
+  on Apple Silicon and Intel.
+- **A theme fix**: Options > Display now saves LiteDoge and Light, instead of storing Dark.
+
+How this repository lines up with it:
+
+- **Android 3.14.0.0 is a client, not a node.** It speaks the standard `litedoged` JSON-RPC on
+  port 17015. It was tested against `v3.6.0.1LiteDoge`, the version recorded in
+  [NODE.md](NODE.md). The 3.6.1.9 notes list no RPC changes, so the Home node card works the
+  same way. The app does not stake and does not download the chain.
+- **Desktop 1.0.0 bundles its own node**, built from the `vashshawn/ldoge` tree at version
+  3.6.0.1. It adds a web dashboard and a local REST API. It is not the official LiteDoge-Qt,
+  and there is no macOS build of it.
+- **Use 3.6.1.9** if you want the classic LiteDoge-Qt wallet, a macOS build, 32-bit Windows, or
+  the newest checkpoints. Then point the Android app at that daemon.
+
+The Android app, the desktop wallet and 3.6.1.9 all use the same chain and the same `d…`
+addresses. Do not copy a wallet file between them while a node is running.
 
 ## Android signed builds
 
@@ -45,11 +67,32 @@ They are release assets rather than Git objects because the APK is about 837 MiB
 about 820 MiB, and the handoff ZIP about 913 MiB — all above GitHub's 100 MB per-file
 repository limit.
 
-Desktop builds are in the
-[desktop-v1.0.0 release](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/desktop-v1.0.0).
-
 The APK is arm64, Android 5.0+ (`minSdk 21`), signed with the LiteDoge upload key, and
 sideload-only. Most of its size is the bundled 1.3B Q4_K_M DeepSeek Coder model.
+
+## Desktop wallet (Windows and Linux)
+
+The `desktop/` folder is a separate local-first LiteDoge wallet. It runs a full
+`litedoged` node and CLI, a native Windows wallet window, and a Shiba-themed
+web wallet on `127.0.0.1`. It also has a local REST API for platforms and bots.
+Keys stay on the computer. It does not share keys with the Android app.
+
+The bundled node is LiteDoge **3.6.0.1**, built from the `vashshawn/ldoge` tree. It is not the
+official LiteDoge-Qt. For the official GUI wallet and daemon, including macOS and 32-bit
+Windows, use the [LiteDoge 3.6.1.9 release](https://github.com/nerdlabs-dev/LDOGE-DEV-2/releases/tag/3.6.1.9).
+
+Desktop builds are in the
+[desktop-v1.0.0 release](https://github.com/theedragon999-bot/LiteDoge-Wallet/releases/tag/desktop-v1.0.0).
+Read [desktop/README.md](desktop/README.md) for setup, warnings, and API details.
+
+This repository collects the Android app, the Windows/Linux desktop wallet, the LiteDoge Pay
+starter, the terminal app, the reference LiteDoge core trees, screenshots, patches, build logs,
+and a curated record of the session that produced them.
+
+The wallet is built against the original LiteDoge (LDOGE) chain — the 2015 scrypt PoW/PoS
+chain in [`ldoge/LDOGE`](https://github.com/ldoge/LDOGE), not the later Solana token. Core
+development continues in
+[`nerdlabs-dev/LDOGE-DEV-2`](https://github.com/nerdlabs-dev/LDOGE-DEV-2) at 3.6.1.9.
 
 ## Warnings for users
 
@@ -60,6 +103,8 @@ sideload-only. Most of its size is the bundled 1.3B Q4_K_M DeepSeek Coder model.
 - LiteDoge here is the original 2015 scrypt PoW/PoS chain, not the later Solana token.
 - Download builds only from this repository's Releases. Check the SHA-256 before you install.
 - **Android:** the APK is sideload-only. Do not install it from an unknown source.
+- **Android:** the app has no node. Node mode needs your own `litedoged` on the LAN or a VPN.
+  On a public network, use `https://` and not plain HTTP.
 - **Android:** light mode trusts an explorer for address history. It is not SPV. The phone does
   not stake; staking is done by a node.
 - **Android:** on API 21–22, key storage falls back to app-private plaintext. Back up every WIF.
