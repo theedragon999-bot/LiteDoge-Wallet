@@ -7,8 +7,7 @@ This repository builds a complete LiteDoge desktop wallet package from the
 the full node, the command-line client, a native Windows wallet window, and a
 warm LiteDoge and Shiba-themed web wallet for both systems.
 
-**Core version:** LiteDoge 3.6.0.1, built from the `vashshawn/ldoge` tree. This is not the
-official LiteDoge-Qt wallet. For the official GUI wallet and `litedoged` builds, including
+**Core version:** LiteDoge 3.6.0.1. This package is not the official LiteDoge-Qt wallet. For the official GUI wallet and `litedoged` builds, including
 macOS and 32-bit Windows, use the
 [LiteDoge 3.6.1.9 release](https://github.com/nerdlabs-dev/LDOGE-DEV-2/releases/tag/3.6.1.9).
 
