@@ -3,8 +3,9 @@
 > **Core version:** this handoff built `v3.6.0.1LiteDoge`. The LiteDoge core development
 > repository now ships
 > [3.6.1.9](https://github.com/nerdlabs-dev/LDOGE-DEV-2/releases/tag/3.6.1.9) with 222
-> checkpoints and builds for Windows, Linux and macOS. The RPC calls the wallet uses are
-> unchanged, so this guide still applies. Use 3.6.1.9 for a new node.
+> checkpoints and builds for Windows, Linux and macOS. The RPC calls the wallet uses were run
+> against the official 3.6.1.9 daemon and all answered, so this guide still applies. Use 3.6.1.9
+> for a new node.
 
 This is the node half of the handoff. The wallet already has a **Light mode** that needs no node;
 the node is still the way to validate the chain, import a key for staking, or use the original
@@ -64,6 +65,51 @@ reach the LiteDoge P2P network. Move the binary/datadir to a host with outbound 
 
 The running datadir also has the supplied peers as `addnode=` entries, so the daemon keeps
 retrying them while it runs.
+
+## Tested with the official 3.6.1.9 daemon
+
+On 12 December 2026 the official Linux x86_64 daemon was downloaded and started on a fresh
+datadir:
+
+```bash
+curl -sSLO https://github.com/nerdlabs-dev/LDOGE-DEV-2/releases/download/3.6.1.9/litedoged-3.6.1.9-linux-x86_64.zip
+sha256sum litedoged-3.6.1.9-linux-x86_64.zip
+# c4fac4fb7616d927090de1cacd42cc32af75d5aed617c86349a2353b4e518fa0
+unzip litedoged-3.6.1.9-linux-x86_64.zip
+./litedoged -datadir=$PWD/data -daemon
+```
+
+`getinfo` returned `"version": "v3.6.1.9"`, `"protocolversion": 60069`, `"blocks": 0` and
+`"testnet": false`.
+
+The Android wallet's own `Rpc` client (`litedoge-android/java/info/litedoge/wallet/core/Rpc.java`)
+was compiled on the JVM and pointed at that daemon. Every call it makes answered:
+
+| Wallet call | Result on `v3.6.1.9` |
+|---|---|
+| `getinfo` | version `v3.6.1.9`, protocol 60069, blocks 0 |
+| `getblockcount` | `0` |
+| `getblockhash 0` | genesis `0000032101032f27…4f67c6` |
+| `getblock <genesis>` | height 0, one transaction |
+| `getrawtransaction <txid> 1` | error `-5` for the genesis coinbase |
+| `getstakinginfo` | `enabled: true`, `staking: false`, `weight: 0`, `netstakeweight: 0` |
+| `listunspent 0 9999999` | empty list, before and after the import |
+| `validateaddress d…` | `isvalid: true`, `ismine: true`; testnet `m…` returned `isvalid: false` |
+| `importprivkey <WIF> <label> false` | accepted, no rescan |
+| `sendrawtransaction 00` | error `-22 TX decode failed` |
+
+The client also mapped a wrong `rpcpassword` to `Node rejected rpcuser/rpcpassword (HTTP 401)`.
+
+Limits of this test:
+
+- The daemon had no peers, so it stayed at height 0. There were no coins, so a funded
+  `sendrawtransaction` and a real stake are untested.
+- `getrawtransaction` needs the transaction to be in the node's index. At height 0 only the
+  genesis coinbase could be asked for, and the node does not index it. Let the node sync before
+  you use the chain explorer.
+- `getinfo` reports protocol 60069, one above the 60068 that the wallet's light-mode P2P
+  handshake announces. LiteDoge peers accept older versions, but this was not tested with a
+  live peer from this VM. Node mode uses RPC only and is unaffected.
 
 ## Run it on a reachable host
 
@@ -158,6 +204,9 @@ transaction id or address:
 
 ## Verification performed here
 
+- The official `litedoged-3.6.1.9-linux-x86_64` daemon started on a fresh datadir, and the
+  Android wallet's `Rpc` client ran all ten of its calls against it (see the table above):
+  **all answered**, one run, no failures except the two expected errors.
 - Node source rebuilt successfully; binary relinked without `libminiupnpc` and stripped.
 - Fresh-datadir seed test logged the fixed-seed fallback and attempted the new endpoints on
   17014, including `183.96.98.169`; the restarted daemon logged attempts to `183.96.98.169` and

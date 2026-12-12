@@ -40,9 +40,11 @@ The [3.6.1.9 release](https://github.com/nerdlabs-dev/LDOGE-DEV-2/releases/tag/3
 How this repository lines up with it:
 
 - **Android 3.14.0.0 is a client, not a node.** It speaks the standard `litedoged` JSON-RPC on
-  port 17015. It was tested against `v3.6.0.1LiteDoge`, the version recorded in
-  [NODE.md](NODE.md). The 3.6.1.9 notes list no RPC changes, so the Home node card works the
-  same way. The app does not stake and does not download the chain.
+  port 17015. It was tested against `v3.6.0.1LiteDoge`, and against the **official 3.6.1.9
+  daemon**: all ten calls the app makes (`getinfo`, `getblockcount`, `getblockhash`,
+  `getblock`, `getrawtransaction`, `getstakinginfo`, `listunspent`, `validateaddress`,
+  `importprivkey`, `sendrawtransaction`) answered. [NODE.md](NODE.md) has the run and what it
+  does not cover. The app does not stake and does not download the chain.
 - **Desktop 1.0.0 bundles its own node**, built from the `vashshawn/ldoge` tree at version
   3.6.0.1. It adds a web dashboard and a local REST API. It is not the official LiteDoge-Qt,
   and there is no macOS build of it.
